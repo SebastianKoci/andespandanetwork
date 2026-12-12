@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andes Network Hub — Andes Panda & Andes Tiger</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================
+       1. PREFLIGHT / RESET (WORKS 100% OFFLINE & IN MOBILE VIEWERS)
+       ========================================================== */
+    *, ::before, ::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      line-height: inherit;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd {
+      margin: 0;
+    }
+    h1, h2, h3, h4 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+    button, input, optgroup, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+    button, select {
+      text-transform: none;
+    }
+    button, [type='button'], [type='reset'], [type='submit'] {
+      -webkit-appearance: button;
+      background-color: transparent;
+      background-image: none;
+    }
+    input, select, textarea {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #f8fafc;
+    }
+    select option {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    table {
+      text-indent: 0;
+      border-color: inherit;
+      border-collapse: collapse;
+    }
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* ==========================================================
+       2. AGENCY THEMES & CUSTOM SURFACES
+       ========================================================== */
+    .font-display { font-family: 'Rajdhani', 'Inter', system-ui, sans-serif; }
+
+    body.theme-panda {
+      --bg-main: #060b16;
+      --bg-card: #0c1425;
+      --bg-card-soft: #111c33;
+      --border-main: rgba(34, 211, 238, 0.28);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --accent-primary: #22d3ee;
+      --accent-secondary: #10b981;
+      --accent-text: #67e8f9;
+      --accent-glow: rgba(34, 211, 238, 0.16);
+      --badge-bg: rgba(34, 211, 238, 0.15);
+      --btn-primary-bg: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+      --btn-primary-text: #041019;
+    }
+
+    body.theme-tiger {
+      --bg-main: #050505;
+      --bg-card: #0d0c09;
+      --bg-card-soft: #16140e;
+      --border-main: rgba(250, 204, 21, 0.38);
+      --border-subtle: rgba(234, 179, 8, 0.18);
+      --accent-primary: #facc15;
+      --accent-secondary: #d97706;
+      --accent-text: #fde047;
+      --accent-glow: rgba(250, 204, 21, 0.18);
+      --badge-bg: rgba(250, 204, 21, 0.16);
+      --btn-primary-bg: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #ca8a04 100%);
+      --btn-primary-text: #090805;
+    }
+
+    body.theme-global {
+      --bg-main: #070913;
+      --bg-card: #0e1120;
+      --bg-card-soft: #15192e;
+      --border-main: rgba(168, 85, 247, 0.35);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --accent-primary: #c084fc;
+      --accent-secondary: #22d3ee;
+      --accent-text: #e9d5ff;
+      --accent-glow: rgba(168, 85, 247, 0.18);
+      --badge-bg: rgba(168, 85, 247, 0.18);
+      --btn-primary-bg: linear-gradient(135deg, #22d3ee 0%, #a855f7 52%, #facc15 100%);
+      --btn-primary-text: #06070d;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: #f1f5f9;
+      transition: background-color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .surface-accent {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      box-shadow: 0 0 28px -8px var(--accent-glow);
+    }
+
+    .btn-brand {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-weight: 700;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-brand:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .text-brand { color: var(--accent-text); }
+    .border-brand { border-color: var(--border-main); }
+    .bg-brand-soft { background-color: var(--badge-bg); }
+    .hover\:border-brand:hover { border-color: var(--border-main); }
+
+    /* ==========================================================
+       3. COMPLETE EMBEDDED UTILITY CLASSES (BASE MOBILE FIRST)
+       ========================================================== */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-1\/2 { top: 50%; }
+    .top-full { top: 100%; }
+    .left-0 { left: 0; }
+    .right-0 { right: 0; }
+    .left-3\.5 { left: 0.875rem; }
+    .left-4 { left: 1rem; }
+    .right-4 { right: 1rem; }
+    .bottom-4 { bottom: 1rem; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+
+    .w-full { width: 100%; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-12 { width: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .w-28 { width: 7rem; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[210px\] { min-width: 210px; }
+    .min-w-\[1080px\] { min-width: 1080px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-\[1600px\] { max-width: 1600px; }
+
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-12 { height: 3rem; }
+    .h-14 { height: 3.5rem; }
+    .h-full { height: 100%; }
+    .h-fit { height: fit-content; }
+    .min-h-screen { min-height: 100vh; }
+    .max-h-52 { max-height: 13rem; }
+    .max-h-\[340px\] { max-height: 340px; }
+    .max-h-\[680px\] { max-height: 680px; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .items-stretch { align-items: stretch; }
+    .justify-start { justify-content: flex-start; }
+    .justify-end { justify-content: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.06); }
+    .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.12); }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-l-full { border-top-left-radius: 9999px; border-bottom-left-radius: 9999px; }
+    .rounded-r-full { border-top-right-radius: 9999px; border-bottom-right-radius: 9999px; }
+
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-dashed { border-style: dashed; }
+    .border-collapse { border-collapse: collapse; }
+
+    .border-white\/5 { border-color: rgba(255, 255, 255, 0.06); }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.12); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.18); }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.24); }
+    .border-amber-400\/30 { border-color: rgba(251, 191, 36, 0.35); }
+    .border-amber-400\/45 { border-color: rgba(251, 191, 36, 0.48); }
+    .border-cyan-400\/30 { border-color: rgba(34, 211, 238, 0.35); }
+    .border-cyan-400\/35 { border-color: rgba(34, 211, 238, 0.4); }
+    .border-emerald-400\/35 { border-color: rgba(52, 211, 153, 0.4); }
+    .border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.45); }
+    .border-purple-400\/35 { border-color: rgba(192, 132, 252, 0.4); }
+    .border-purple-400\/40 { border-color: rgba(192, 132, 252, 0.45); }
+    .border-purple-400\/50 { border-color: rgba(192, 132, 252, 0.55); }
+    .border-rose-400\/45 { border-color: rgba(251, 113, 133, 0.48); }
+    .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.35); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.45); }
+    .border-sky-400\/35 { border-color: rgba(56, 189, 248, 0.4); }
+
+    .bg-black\/30 { background-color: rgba(0, 0, 0, 0.3); }
+    .bg-black\/35 { background-color: rgba(0, 0, 0, 0.35); }
+    .bg-black\/40 { background-color: rgba(0, 0, 0, 0.42); }
+    .bg-black\/45 { background-color: rgba(0, 0, 0, 0.48); }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.55); }
+    .bg-black\/55 { background-color: rgba(0, 0, 0, 0.6); }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.65); }
+    .bg-black\/80 { background-color: rgba(0, 0, 0, 0.85); }
+    .bg-white\/5 { background-color: rgba(255, 255, 255, 0.06); }
+    .bg-white\/10 { background-color: rgba(255, 255, 255, 0.11); }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+    .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.96); }
+    .bg-slate-950\/95 { background-color: rgba(2, 6, 23, 0.97); }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.12); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.16); }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.22); }
+    .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.16); }
+    .bg-cyan-500\/20 { background-color: rgba(6, 182, 212, 0.22); }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.16); }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.22); }
+    .bg-fuchsia-500 { background-color: #d946ef; }
+    .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.16); }
+    .bg-purple-500\/20 { background-color: rgba(168, 85, 247, 0.22); }
+    .bg-purple-500\/30 { background-color: rgba(168, 85, 247, 0.32); }
+    .bg-rose-500\/10 { background-color: rgba(244, 63, 94, 0.12); }
+    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.16); }
+    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.22); }
+    .bg-sky-500\/15 { background-color: rgba(14, 165, 233, 0.16); }
+
+    .bg-gradient-to-r.from-cyan-400.to-emerald-400 {
+      background-image: linear-gradient(to right, #22d3ee, #34d399);
+    }
+    .bg-gradient-to-r.from-amber-300.to-amber-500 {
+      background-image: linear-gradient(to right, #fcd34d, #f59e0b);
+    }
+
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-4 { padding-right: 1rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-10 { padding-left: 2.5rem; }
+
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .text-\[10px\] { font-size: 10px; line-height: 14px; }
+    .text-\[11px\] { font-size: 11px; line-height: 15px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+
+    .uppercase { text-transform: uppercase; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-950 { color: #020617; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-purple-100 { color: #f3e8ff; }
+    .text-purple-200 { color: #e9d5ff; }
+    .text-purple-300 { color: #d8b4fe; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-400 { color: #fb7185; }
+    .text-sky-200 { color: #bae6fd; }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-sky-400 { color: #38bdf8; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.25); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65); }
+
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .transition-all { transition: all 0.15s ease; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .duration-500 { transition-duration: 500ms; }
+    .accent-emerald-400 { accent-color: #34d399; }
+
+    .hover\:bg-white\/5:hover { background-color: rgba(255, 255, 255, 0.06); }
+    .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.12); }
+    .hover\:bg-white\/15:hover { background-color: rgba(255, 255, 255, 0.16); }
+    .hover\:bg-white\/\[0\.02\]:hover { background-color: rgba(255, 255, 255, 0.02); }
+    .hover\:bg-white\/\[0\.03\]:hover { background-color: rgba(255, 255, 255, 0.03); }
+    .hover\:bg-emerald-300:hover { background-color: #6ee7b7; }
+    .hover\:bg-emerald-500\/25:hover { background-color: rgba(16, 185, 129, 0.26); }
+    .hover\:bg-fuchsia-400:hover { background-color: #e879f9; }
+    .hover\:bg-purple-500\/25:hover { background-color: rgba(168, 85, 247, 0.26); }
+    .hover\:bg-purple-500\/50:hover { background-color: rgba(168, 85, 247, 0.5); }
+    .hover\:bg-rose-500\/20:hover { background-color: rgba(244, 63, 94, 0.22); }
+    .hover\:bg-sky-500\/25:hover { background-color: rgba(14, 165, 233, 0.26); }
+    .hover\:text-white:hover { color: #ffffff; }
+    .focus\:border-cyan-400:focus { border-color: #22d3ee; }
+    .focus\:border-emerald-400:focus { border-color: #34d399; }
+    .focus\:border-purple-400:focus { border-color: #c084fc; }
+    .focus\:outline-none:focus { outline: none; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+
+    /* ==========================================================
+       4. RESPONSIVE BREAKPOINTS (sm / md / lg / xl / 2xl)
+       ========================================================== */
+    @media (min-width: 640px) {
+      .sm\:bottom-5 { bottom: 1.25rem; }
+      .sm\:right-5 { right: 1.25rem; }
+      .sm\:left-auto { left: auto; }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:flex { display: flex; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-wrap { flex-wrap: wrap; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-start { justify-content: flex-start; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:gap-5 { gap: 1.25rem; }
+      .sm\:space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+      .sm\:space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+      .sm\:w-14 { width: 3.5rem; }
+      .sm\:h-14 { height: 3.5rem; }
+      .sm\:p-1\.5 { padding: 0.375rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-\[11px\] { font-size: 11px; line-height: 15px; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none !important; }
+      .lg\:block { display: block !important; }
+      .lg\:flex { display: flex; }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:flex-wrap { flex-wrap: wrap; }
+      .lg\:items-center { align-items: center; }
+      .lg\:justify-between { justify-content: space-between; }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-1 { grid-column: span 1 / span 1; }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:w-auto { width: auto; }
+      .lg\:max-w-md { max-width: 28rem; }
+      .lg\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+      .lg\:pb-0 { padding-bottom: 0; }
+    }
+
+    @media (min-width: 1280px) {
+      .xl\:flex-row { flex-direction: row; }
+      .xl\:items-center { align-items: center; }
+      .xl\:justify-between { justify-content: space-between; }
+      .xl\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    }
+
+    @media (min-width: 1536px) {
+      .\32 xl\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+  </style>
+</head>
+<body class="theme-panda min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 hidden items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-white/15 bg-slate-900/95 px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-2xl backdrop-blur-md">
+    <span id="toastIcon"></span>
+    <span id="toastMsg">Listo</span>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="mx-auto w-full max-w-[1600px] px-3 sm:px-6 lg:px-10 py-3.5 sm:py-6 space-y-4 sm:space-y-6">
+
+    <!-- HEADER & AGENCY SWITCHER -->
+    <header class="surface-accent rounded-2xl p-3.5 sm:p-6">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 sm:gap-5">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div id="brandLogoContainer" class="shrink-0"></div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 id="brandTitle" class="font-display text-xl sm:text-3xl font-bold tracking-wide text-white truncate">
+                ANDES PANDA
+              </h1>
+              <span id="brandBadge" class="rounded-full bg-brand-soft border border-brand px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-brand">
+                Creator Network
+              </span>
+            </div>
+            <p id="brandSubtitle" class="text-[11px] sm:text-sm text-slate-400 mt-0.5 leading-snug">
+              Panel de Control TikTok LIVE Backstage • Corte Diciembre 2026
+            </p>
+          </div>
+        </div>
+
+        <!-- Agency Switcher & Quick Upload -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+          <div class="grid grid-cols-3 gap-1 sm:gap-1.5 rounded-xl bg-black/45 p-1 sm:p-1.5 border border-white/10">
+            <button onclick="setAgency('panda')" id="btnAgencyPanda" class="flex items-center justify-center gap-1 sm:gap-2 rounded-lg px-2 sm:px-3 py-2 text-[11px] sm:text-sm font-semibold transition-all cursor-pointer">
+              <span id="miniLogoPanda" class="shrink-0"></span>
+              <span class="truncate">Panda</span>
+            </button>
+            <button onclick="setAgency('tiger')" id="btnAgencyTiger" class="flex items-center justify-center gap-1 sm:gap-2 rounded-lg px-2 sm:px-3 py-2 text-[11px] sm:text-sm font-semibold transition-all cursor-pointer">
+              <span id="miniLogoTiger" class="shrink-0"></span>
+              <span class="truncate">Tiger</span>
+            </button>
+            <button onclick="setAgency('global')" id="btnAgencyGlobal" class="flex items-center justify-center gap-1 sm:gap-2 rounded-lg px-2 sm:px-3 py-2 text-[11px] sm:text-sm font-semibold transition-all cursor-pointer">
+              <span id="miniLogoGlobal" class="shrink-0"></span>
+              <span class="truncate">Global</span>
+            </button>
+          </div>
+
+          <button onclick="openUploadModal()" class="btn-brand flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm shadow-lg cursor-pointer">
+            <span id="iconUploadHeader"></span>
+            <span>Subir Excel Backstage</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS & ACTION BAR (RESPONSIVE MOBILE + DESKTOP) -->
+    <nav class="surface-card rounded-2xl p-3 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Left: Navigation Tabs (Horizontal scroll on mobile) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+        <button onclick="setTab('dashboard')" id="tabDashboard" class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+          <span id="iconTabDash"></span>
+          <span>Dashboard</span>
+        </button>
+        <button onclick="setTab('battles')" id="tabBattles" class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+          <span id="iconTabBattles"></span>
+          <span>Batallas</span>
+          <span id="battleCountBadge" class="rounded-full bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-rose-300">0</span>
+        </button>
+        <button onclick="setTab('notes')" id="tabNotes" class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+          <span id="iconTabNotes"></span>
+          <span>Mensajes</span>
+        </button>
+      </div>
+
+      <!-- Right: Action Controls (2-col grid on mobile, flex wrap on sm+) -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <div class="col-span-2 sm:col-span-1 inline-flex items-center justify-center sm:justify-start gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-[11px] sm:text-xs font-semibold text-amber-300">
+          <span id="iconLockGoal"></span>
+          <span>Meta Fija:</span>
+          <span class="font-bold text-amber-200">5,000 💎</span>
+        </div>
+
+        <button onclick="openGoalBotModal()" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-purple-400/35 bg-purple-500/15 hover:bg-purple-500/25 px-3 py-2 text-xs font-semibold text-purple-200 transition-all cursor-pointer">
+          <span id="iconBotHeader"></span>
+          <span>Bot Metas IA</span>
+        </button>
+
+        <button onclick="openCreatorModal()" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-3 py-2 text-xs font-semibold text-slate-200 transition-all cursor-pointer">
+          <span id="iconAddCreator"></span>
+          <span>+ Creador</span>
+        </button>
+
+        <button onclick="exportJsonBackup()" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 text-xs font-semibold text-emerald-200 transition-all cursor-pointer" title="Descargar copia de seguridad en JSON">
+          <span id="iconExportBackup"></span>
+          <span>Exportar</span>
+        </button>
+
+        <button onclick="document.getElementById('importJsonInput').click()" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-400/35 bg-sky-500/15 hover:bg-sky-500/25 px-3 py-2 text-xs font-semibold text-sky-200 transition-all cursor-pointer" title="Cargar archivo JSON guardado">
+          <span id="iconImportBackup"></span>
+          <span>Importar</span>
+        </button>
+        <input id="importJsonInput" type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+
+        <button onclick="clearAllData()" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-2 text-xs font-semibold text-rose-300 transition-all cursor-pointer" title="Vaciar todos los datos cargados">
+          <span id="iconTrashHeader"></span>
+          <span>Vaciar datos</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- VIEW 1: DASHBOARD & CREATORS -->
+    <main id="viewDashboard" class="space-y-6">
+
+      <!-- Global Comparison Banner -->
+      <section id="globalComparisonBanner" class="hidden surface-accent rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span id="iconScaleBanner"></span>
+              <span>Comparativa Directa: Andes Panda vs Andes Tiger</span>
+            </h2>
+            <p class="text-xs text-slate-400">Distribución porcentual de diamantes acumulados en Diciembre 2026</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-semibold">
+            <span class="text-cyan-300">🐼 Panda: <strong id="compPandaPct">0%</strong> (<span id="compPandaDiamonds">0</span> 💎)</span>
+            <span class="text-amber-300">🐯 Tiger: <strong id="compTigerPct">0%</strong> (<span id="compTigerDiamonds">0</span> 💎)</span>
+          </div>
+        </div>
+        <div class="h-3.5 w-full overflow-hidden rounded-full bg-slate-800/90 p-0.5 flex gap-1">
+          <div id="compBarPanda" class="h-full rounded-l-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 50%"></div>
+          <div id="compBarTiger" class="h-full rounded-r-full bg-gradient-to-r from-amber-300 to-amber-500 transition-all duration-500" style="width: 50%"></div>
+        </div>
+      </section>
+
+      <!-- KPI CARDS GRID -->
+      <section class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-2.5 sm:gap-4">
+        <div class="surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Diamantes Diciembre</span>
+            <span id="kpiIconDiamonds" class="rounded-lg bg-brand-soft p-2 text-brand"></span>
+          </div>
+          <div>
+            <div class="text-lg sm:text-2xl xl:text-3xl font-extrabold text-white" id="kpiTotalDiamonds">0 💎</div>
+            <div class="mt-1.5 flex items-center gap-2 text-xs">
+              <span id="kpiDeltaBadge" class="rounded-md px-2 py-0.5 font-bold bg-slate-800 text-slate-300">0.0%</span>
+              <span class="text-slate-400">vs Nov (<span id="kpiPrevDiamonds">0</span>)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Diamantes en Partidas</span>
+            <span id="kpiIconPk" class="rounded-lg bg-rose-500/15 p-2 text-rose-400"></span>
+          </div>
+          <div>
+            <div class="text-lg sm:text-2xl xl:text-3xl font-extrabold text-white" id="kpiPkDiamonds">0 💎</div>
+            <div class="mt-1.5 text-xs text-slate-400">
+              <span id="kpiPkShare" class="font-semibold text-rose-300">0%</span> del total • <span id="kpiPkMatches" class="font-semibold text-slate-200">0</span> partidas
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Horas y Días Válidos</span>
+            <span id="kpiIconTime" class="rounded-lg bg-sky-500/15 p-2 text-sky-400"></span>
+          </div>
+          <div>
+            <div class="text-lg sm:text-2xl xl:text-3xl font-extrabold text-white" id="kpiLiveHours">0.0 h</div>
+            <div class="mt-1.5 text-xs text-slate-400">
+              <span id="kpiValidDays" class="font-semibold text-sky-300">0</span> días válidos acumulados
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-2.5 sm:space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nuevos (Solo Dic)</span>
+            <span id="kpiIconNew" class="rounded-lg bg-emerald-500/15 p-2 text-emerald-400"></span>
+          </div>
+          <div>
+            <div class="text-lg sm:text-2xl xl:text-3xl font-extrabold text-white" id="kpiNewDiamonds">0 💎</div>
+            <div class="mt-1.5 text-xs text-slate-400">
+              <span id="kpiNewCount" class="font-semibold text-emerald-300">0</span> ingresados en Dic (<span id="kpiVeteranCount">0</span> anteriores)
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between space-y-2.5 sm:space-y-3 col-span-2 lg:col-span-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Meta Mínima (5,000)</span>
+            <span id="kpiIconGoal" class="rounded-lg bg-amber-500/15 p-2 text-amber-400"></span>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400" id="kpiGoalMet">0</span>
+              <span class="text-xs font-semibold text-slate-400">cumplidos /</span>
+              <span class="text-lg font-bold text-amber-400" id="kpiGoalMissing">0</span>
+              <span class="text-xs font-semibold text-slate-400">faltan</span>
+            </div>
+            <div class="mt-1.5 text-xs text-slate-400">
+              Faltante global: <span id="kpiTotalShortfall" class="font-semibold text-amber-300">0 💎</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTERS & SEARCH BAR -->
+      <section class="surface-card rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="relative flex-1 lg:max-w-md">
+          <span id="iconSearchInput" class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></span>
+          <input id="searchInput" oninput="renderAll()" type="text" placeholder="Buscar por creador, ID o grupo..." class="w-full rounded-xl border border-white/10 bg-black/40 pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2 text-xs">
+          <select id="filterCohort" onchange="renderAll()" class="w-full lg:w-auto rounded-xl border border-white/10 bg-black/50 px-3 py-2 font-medium text-slate-200 focus:outline-none">
+            <option value="all">Todos los creadores</option>
+            <option value="new_dec">Solo Nuevos (Dic 2026)</option>
+            <option value="veteran">Anteriores a Dic (≤ Nov)</option>
+          </select>
+
+          <select id="filterGoal" onchange="renderAll()" class="w-full lg:w-auto rounded-xl border border-white/10 bg-black/50 px-3 py-2 font-medium text-slate-200 focus:outline-none">
+            <option value="all">Estado Meta (Todos)</option>
+            <option value="met_5k">Cumplieron 5,000+</option>
+            <option value="missing_5k">Faltan para 5,000</option>
+            <option value="met_personal">Cumplieron Meta Personal</option>
+          </select>
+
+          <select id="filterGift" onchange="renderAll()" class="w-full lg:w-auto rounded-xl border border-white/10 bg-black/50 px-3 py-2 font-medium text-slate-200 focus:outline-none">
+            <option value="all">Regalos Bienvenida (Todos)</option>
+            <option value="g1_pending">Falta Regalo 1</option>
+            <option value="g2_due">Regalo 2 por vencer / vencido</option>
+            <option value="g2_done">Ambos Regalos Entregados</option>
+          </select>
+
+          <select id="sortBy" onchange="renderAll()" class="w-full lg:w-auto rounded-xl border border-white/10 bg-black/50 px-3 py-2 font-medium text-slate-200 focus:outline-none">
+            <option value="diamonds_desc">Orden: Mayor Diamantes Dic</option>
+            <option value="diamonds_asc">Orden: Menor Diamantes Dic</option>
+            <option value="prev_desc">Orden: Mayor Cierre Nov</option>
+            <option value="prev_asc">Orden: Menor Cierre Nov</option>
+            <option value="pk_desc">Orden: Mayor Diamantes PK</option>
+            <option value="hours_desc">Orden: Más Horas LIVE</option>
+            <option value="shortfall_asc">Orden: Más cerca de 5K</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- CREATORS TABLE (DESKTOP) & CARDS (MOBILE) -->
+      <section class="surface-card rounded-2xl overflow-hidden">
+        <!-- Mobile Card List (< lg) -->
+        <div id="creatorsMobileCards" class="lg:hidden divide-y divide-white/10"></div>
+
+        <!-- Desktop Table (>= lg) -->
+        <div class="hidden lg:block overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[1080px]">
+            <thead>
+              <tr class="border-b border-white/10 bg-black/40 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4">Creador / Ingreso</th>
+                <th class="py-3.5 px-3 text-right">Diamantes Dic</th>
+                <th class="py-3.5 px-3 text-right">Var. vs Nov</th>
+                <th class="py-3.5 px-3 text-right">Partidas (PK)</th>
+                <th class="py-3.5 px-3 text-center">Horas / Días Válidos</th>
+                <th class="py-3.5 px-3">Meta Mínima (5K) & Personal</th>
+                <th class="py-3.5 px-3">Regalos Bienvenida</th>
+                <th class="py-3.5 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="creatorsTableBody" class="divide-y divide-white/5 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyStateBox" class="hidden py-14 px-6 text-center space-y-4">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft border border-brand text-brand" id="emptyStateIcon"></div>
+          <div class="max-w-md mx-auto space-y-1.5">
+            <h3 class="text-base sm:text-lg font-bold text-white">Aún no hay reportes cargados</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Sube tus archivos Excel (`.xlsx` / `.csv`) descargados del Backstage de TikTok LIVE para <strong>Andes Panda</strong> y <strong>Andes Tiger</strong> (mes anterior y reporte diario de diciembre).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button onclick="openUploadModal()" class="btn-brand inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm cursor-pointer">
+              <span id="emptyUploadIcon"></span>
+              <span>Subir Reportes Excel Ahora</span>
+            </button>
+            <button onclick="openCreatorModal()" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 cursor-pointer">
+              <span>+ Agregar Creador Manual</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: OFFICIAL BATTLES -->
+    <main id="viewBattles" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="surface-accent rounded-2xl p-5 space-y-4 h-fit">
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span id="iconBattleFormTitle" class="text-brand"></span>
+            <span>Programar Batalla Oficial</span>
+          </h2>
+          <form onsubmit="saveBattle(event)" class="space-y-3.5 text-xs sm:text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Agencia</label>
+              <select id="battleAgency" onchange="filterBattleCreatorDropdown(false)" class="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2.5 text-white">
+                <option value="panda">🐼 Andes Panda</option>
+                <option value="tiger">🐯 Andes Tiger</option>
+              </select>
+            </div>
+            <div class="relative">
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Creador Participante</label>
+              <input
+                id="battleCreator"
+                required
+                type="text"
+                autocomplete="off"
+                onfocus="showBattleCreatorDropdown()"
+                oninput="filterBattleCreatorDropdown()"
+                placeholder="Escribe o selecciona un creador importado..."
+                class="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2.5 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              />
+              <div id="battleCreatorDropdown" class="hidden absolute left-0 right-0 top-full z-30 mt-1 max-h-52 overflow-y-auto rounded-xl border border-white/15 bg-slate-950/95 shadow-2xl backdrop-blur-md divide-y divide-white/5"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Rival / Evento Oficial</label>
+              <input id="battleRival" required type="text" placeholder="Ej. Torneo Relámpago vs @rival" class="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2.5 text-white placeholder-slate-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Fecha</label>
+                <input id="battleDate" required type="date" class="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2.5 text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Hora (Lima)</label>
+                <input id="battleTime" required type="time" value="21:00" class="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2.5 text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Meta de Puntos / Diamantes</label>
+              <input id="battleGoal" type="number" min="0" step="500" value="15000" class="w-full rounded-xl border border-white/10 bg-black/50 px-3 py-2.5 text-white" />
+            </div>
+            <button type="submit" class="btn-brand w-full rounded-xl py-2.5 text-xs sm:text-sm cursor-pointer">
+              + Agendar Batalla Oficial
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">Calendario de Batallas Oficiales</h2>
+              <p class="text-xs text-slate-400">Control de fechas, horarios y resultados por agencia</p>
+            </div>
+            <select id="battleStatusFilter" onchange="renderBattles()" class="rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-xs text-slate-200">
+              <option value="all">Todos los estados</option>
+              <option value="Programada">Programadas</option>
+              <option value="Ganada">Ganadas</option>
+              <option value="Perdida">Perdidas</option>
+            </select>
+          </div>
+          <div id="battlesListContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 3: CUSTOM MESSAGE CREATOR & 20 RECRUITMENT TEMPLATES -->
+    <main id="viewNotes" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Custom Message Creator -->
+        <div class="lg:col-span-5 surface-card rounded-2xl p-5 flex flex-col space-y-4 h-fit">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span id="iconNotesPad" class="text-brand"></span>
+              <span>Crear Mensajes Personalizados</span>
+            </h2>
+            <span class="text-[11px] font-medium text-brand">Guarda tus plantillas</span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Redacta tus propios mensajes de reclutamiento, avisos de eventos o recordatorios y guárdalos como plantillas listas para copiar.
+          </p>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Título o categoría del mensaje</label>
+            <input id="customMsgTitleInput" type="text" placeholder="Ej. Invitación Torneo / Seguimiento / Regalos" class="w-full rounded-xl border border-white/10 bg-black/45 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Contenido del mensaje (usa {manager} y {agency} si deseas)</label>
+            <textarea id="customMsgBodyInput" rows="6" placeholder="Escribe aquí el mensaje que quieres crear..." class="w-full rounded-xl border border-white/10 bg-black/45 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="saveCustomMessage()" class="btn-brand rounded-xl px-4 py-2 text-xs cursor-pointer">
+              + Guardar Mensaje Creado
+            </button>
+            <button onclick="clearCustomMsgForm()" class="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2 text-xs text-slate-300 cursor-pointer">
+              Limpiar campos
+            </button>
+          </div>
+          <div class="pt-2 border-t border-white/10 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Tus Mensajes Creados</h3>
+            <div id="customMessagesList" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Right: 20 Default Recruitment Messages -->
+        <div class="lg:col-span-7 surface-accent rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">20 Mensajes Predeterminados de Reclutamiento</h2>
+              <p class="text-xs text-slate-400">Personaliza tu nombre y agencia, y copia con un clic para enviar por TikTok o IG</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="recruiterNameInput" oninput="renderNotesAndTemplates()" type="text" value="Koci" placeholder="Tu nombre" class="w-28 rounded-xl border border-white/15 bg-black/50 px-3 py-1.5 text-xs font-semibold text-white" />
+              <select id="recruiterAgencySelect" onchange="renderNotesAndTemplates()" class="rounded-xl border border-white/15 bg-black/50 px-3 py-1.5 text-xs font-semibold text-white">
+                <option value="Andes Panda">🐼 Andes Panda</option>
+                <option value="Andes Tiger">🐯 Andes Tiger</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="recruitmentTemplatesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[680px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: UPLOAD EXCEL BACKSTAGE -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="surface-accent w-full max-w-2xl rounded-2xl p-5 sm:p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Cargar Reportes de TikTok LIVE Backstage</h3>
+          <p class="text-xs text-slate-400">Soporta tus archivos `.xlsx`, `.xls` o `.csv` de Andes Panda y Andes Tiger</p>
+        </div>
+        <button onclick="closeUploadModal()" class="rounded-lg bg-white/5 p-1.5 text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">1. ¿A qué agencia pertenece el archivo?</label>
+          <select id="uploadAgencySelect" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2.5 text-xs sm:text-sm font-semibold text-white">
+            <option value="panda">🐼 Andes Panda</option>
+            <option value="tiger">🐯 Andes Tiger</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">2. Tipo de Reporte</label>
+          <select id="uploadPeriodType" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2.5 text-xs sm:text-sm font-semibold text-white">
+            <option value="current">📅 Reporte Actual (Diciembre - Diario)</option>
+            <option value="previous">⏮️ Cierre Mes Pasado (Noviembre)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border-2 border-dashed border-white/20 bg-black/35 p-6 text-center space-y-3">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand" id="modalDropIcon"></div>
+        <div>
+          <p class="text-sm font-semibold text-white">Selecciona el archivo Excel exportado del Backstage</p>
+          <p class="text-xs text-slate-400 mt-1">
+            Lee automáticamente: <em>ID del creador, Nombre de usuario, Diamantes, Diamantes de partidas, Duración de LIVE, Días válidos, Hora de incorporación</em> y datos del último mes.
+          </p>
+        </div>
+        <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)" class="hidden" />
+        <button onclick="document.getElementById('excelFileInput').click()" class="btn-brand rounded-xl px-5 py-2.5 text-xs sm:text-sm cursor-pointer">
+          Seleccionar Archivo (.xlsx / .csv)
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-white/5 p-3.5 text-xs text-slate-300 space-y-1">
+        <p class="font-semibold text-white">💡 Regla automática aplicada:</p>
+        <p>• Si subes primero <strong>Noviembre</strong> y luego <strong>Diciembre</strong> (o si tu Excel de Diciembre ya incluye <em>"Diamantes en el último mes"</em>), la app cruza cada creador por su <strong>ID del creador</strong> sin borrar tus metas personales ni el estado de sus regalos de bienvenida.</p>
+        <p>• Solo los creadores con <strong>Hora de incorporación</strong> en <strong>Diciembre 2026</strong> cuentan como <em>Nuevos Creadores</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BOT METAS IA (CON META EDITABLE MANUALMENTE) -->
+  <div id="goalBotModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="surface-accent w-full max-w-2xl rounded-2xl p-5 sm:p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span id="modalBotIcon" class="rounded-xl bg-purple-500/20 p-2 text-purple-300"></span>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Bot de Metas Inteligentes & Mensajes Lindos</h3>
+            <p class="text-xs text-slate-400">Analiza el cierre del mes anterior, propone una meta superior o te deja escribirla tú mismo</p>
+          </div>
+        </div>
+        <button onclick="closeGoalBotModal()" class="rounded-lg bg-white/5 p-1.5 text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Creador a Analizar</label>
+          <select id="botCreatorSelect" onchange="updateBotPreview()" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2.5 text-xs sm:text-sm font-semibold text-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Estilo del Mensaje Lindo</label>
+          <select id="botToneSelect" onchange="regenerateBotMessageOnly()" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2.5 text-xs sm:text-sm font-semibold text-white">
+            <option value="koci">💖 Cariñoso & Cercano (Estilo Koci)</option>
+            <option value="gamer">🔥 Motivador & Competitivo</option>
+            <option value="growth">🌟 Reconocimiento & Crecimiento</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Analysis Summary Box -->
+      <div class="rounded-2xl border border-white/10 bg-black/45 p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl bg-white/5 p-3 flex flex-col justify-center">
+            <span class="text-[11px] font-medium text-slate-400">Cierre Mes Pasado</span>
+            <span id="botPrevDiamonds" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0 💎</span>
+          </div>
+          <div class="rounded-xl bg-white/5 p-3 flex flex-col justify-center">
+            <span class="text-[11px] font-medium text-slate-400">Meta Actual</span>
+            <span id="botCurrentGoal" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">5,000 💎</span>
+          </div>
+          <div class="rounded-xl border border-purple-400/50 bg-purple-500/15 p-2.5 flex flex-col justify-center">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] font-semibold text-purple-200">Nueva Meta (Editable)</span>
+              <button type="button" onclick="resetBotSuggestedGoal()" class="rounded bg-purple-500/30 hover:bg-purple-500/50 px-1.5 py-0.5 text-[10px] font-bold text-purple-100 cursor-pointer" title="Restaurar sugerencia automática">Auto</button>
+            </div>
+            <div class="flex items-center justify-center gap-1">
+              <input id="botCustomGoalInput" oninput="onBotCustomGoalChange()" type="number" min="0" step="500" class="w-full rounded-lg border border-purple-400/40 bg-black/60 px-2.5 py-1 text-center text-base sm:text-lg font-extrabold text-emerald-300 focus:border-emerald-400 focus:outline-none" />
+              <span class="text-sm">💎</span>
+            </div>
+          </div>
+        </div>
+        <p id="botAnalysisReason" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <!-- Generated Message -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold text-slate-300">Mensaje Motivacional Listo para Enviar:</label>
+          <button onclick="copyBotMessage()" class="inline-flex items-center gap-1.5 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 px-3 py-1.5 text-xs font-bold text-slate-950 cursor-pointer">
+            <span id="iconCopyBot"></span>
+            <span>Copiar Mensaje</span>
+          </button>
+        </div>
+        <textarea id="botMessageOutput" rows="4" class="w-full rounded-xl border border-white/15 bg-black/55 p-3.5 text-xs sm:text-sm leading-relaxed text-white focus:border-purple-400 focus:outline-none"></textarea>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-white/10">
+        <button onclick="applyBotGoalToAll()" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-purple-400/40 bg-purple-500/15 hover:bg-purple-500/25 px-4 py-2.5 text-xs font-semibold text-purple-200 cursor-pointer">
+          <span>⚡ Aplicar subida inteligente a TODOS</span>
+        </button>
+        <div class="flex items-center justify-end gap-2">
+          <button onclick="closeGoalBotModal()" class="rounded-xl bg-white/10 hover:bg-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 cursor-pointer">
+            Cerrar
+          </button>
+          <button onclick="applyBotGoalToSingle()" class="rounded-xl bg-emerald-400 hover:bg-emerald-300 px-4 py-2.5 text-xs font-bold text-slate-950 cursor-pointer">
+            Aplicar Meta a este Creador
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: WELCOME GIFTS & DATES EDITOR -->
+  <div id="giftModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="surface-accent w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Regalos de Bienvenida</h3>
+          <p id="giftModalSubtitle" class="text-xs text-slate-400">@creador</p>
+        </div>
+        <button onclick="closeGiftModal()" class="rounded-lg bg-white/5 p-1.5 text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="rounded-xl border border-white/10 bg-black/40 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">🎁 Regalo 1 (Al unirse / Coordinado)</span>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="gift1DeliveredInput" type="checkbox" class="h-4 w-4 accent-emerald-400 rounded" />
+              <span class="text-xs font-semibold text-emerald-300">Entregado</span>
+            </label>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Fecha coordinada o de entrega:</label>
+            <input id="gift1DateInput" type="date" class="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-black/40 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">🎀 Regalo 2 (+15 días tras el 1ro)</span>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="gift2DeliveredInput" type="checkbox" class="h-4 w-4 accent-emerald-400 rounded" />
+              <span class="text-xs font-semibold text-emerald-300">Entregado</span>
+            </label>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Fecha entrega Regalo 2 (opcional si ya se entregó):</label>
+            <input id="gift2DateInput" type="date" class="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+          </div>
+          <p id="gift2CalcHint" class="text-[11px] text-amber-300"></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeGiftModal()" class="rounded-xl bg-white/10 px-4 py-2 text-xs font-semibold text-slate-200 cursor-pointer">Cancelar</button>
+        <button onclick="saveGiftModal()" class="btn-brand rounded-xl px-4 py-2 text-xs cursor-pointer">Guardar Regalos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD / EDIT CREATOR -->
+  <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="surface-accent w-full max-w-lg rounded-2xl p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 id="creatorModalTitle" class="text-base sm:text-lg font-bold text-white">Agregar / Editar Creador</h3>
+        <button onclick="closeCreatorModal()" class="rounded-lg bg-white/5 p-1.5 text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveCreatorForm(event)" class="space-y-3 text-xs sm:text-sm">
+        <input type="hidden" id="editCreatorId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Agencia</label>
+            <select id="formAgency" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white">
+              <option value="panda">🐼 Andes Panda</option>
+              <option value="tiger">🐯 Andes Tiger</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Usuario TikTok</label>
+            <input id="formName" required type="text" placeholder="usuario.tiktok" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Fecha Incorporación</label>
+            <input id="formJoinDate" required type="date" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Meta Personal (💎)</label>
+            <input id="formGoal" required type="number" min="5000" step="500" value="5000" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Diamantes Dic</label>
+            <input id="formDiamonds" type="number" min="0" value="0" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Diamantes PK</label>
+            <input id="formPkDiamonds" type="number" min="0" value="0" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Diamantes Nov</label>
+            <input id="formPrevDiamonds" type="number" min="0" value="0" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Horas LIVE Dic</label>
+            <input id="formLiveHours" type="number" min="0" step="0.1" value="0" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Días Válidos Dic</label>
+            <input id="formValidDays" type="number" min="0" max="31" value="0" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCreatorModal()" class="rounded-xl bg-white/10 px-4 py-2 text-xs font-semibold text-slate-200 cursor-pointer">Cancelar</button>
+          <button type="submit" class="btn-brand rounded-xl px-4 py-2 text-xs cursor-pointer">Guardar Creador</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. INLINE SVG LOGOS & ICONS
+    // ==========================================
+    const LOGOS = {
+      panda: `
+        <svg viewBox="0 0 64 64" class="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-[0_0_12px_rgba(34,211,238,0.45)]" fill="none">
+          <defs>
+            <linearGradient id="pandaGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#091326" stroke="url(#pandaGrad)" stroke-width="2.5"/>
+          <circle cx="19" cy="20" r="6.5" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+          <circle cx="45" cy="20" r="6.5" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+          <ellipse cx="32" cy="35" rx="16" ry="14" fill="#f8fafc"/>
+          <ellipse cx="25" cy="33" rx="4.5" ry="5.5" transform="rotate(-15 25 33)" fill="#0f172a"/>
+          <ellipse cx="39" cy="33" rx="4.5" ry="5.5" transform="rotate(15 39 33)" fill="#0f172a"/>
+          <circle cx="25.5" cy="32" r="1.6" fill="#22d3ee"/>
+          <circle cx="38.5" cy="32" r="1.6" fill="#22d3ee"/>
+          <ellipse cx="32" cy="39.5" rx="3" ry="2" fill="#0f172a"/>
+          <path d="M28 43.5 Q32 46.5 36 43.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+      tiger: `
+        <svg viewBox="0 0 64 64" class="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-[0_0_14px_rgba(250,204,21,0.5)]" fill="none">
+          <defs>
+            <linearGradient id="tigerGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#070705" stroke="url(#tigerGold)" stroke-width="2.5"/>
+          <path d="M16 17 L23 23 L18 29 Z" fill="url(#tigerGold)"/>
+          <path d="M48 17 L41 23 L46 29 Z" fill="url(#tigerGold)"/>
+          <path d="M18 25 L32 18 L46 25 L49 38 L39 49 L32 52 L25 49 L15 38 Z" fill="url(#tigerGold)"/>
+          <path d="M27 21 L32 26 L37 21 M21 28 L27 31 M43 28 L37 31 M19 36 L25 37 M45 36 L39 37" stroke="#070705" stroke-width="2.3" stroke-linecap="round"/>
+          <polygon points="22,32 28,34 23,35" fill="#070705"/>
+          <polygon points="42,32 36,34 41,35" fill="#070705"/>
+          <polygon points="29,39 35,39 32,42.5" fill="#070705"/>
+          <path d="M26 45 L32 43 L38 45 L36 49 L28 49 Z" fill="#070705"/>
+          <polygon points="28,45 29.5,48.5 31,45" fill="#fef08a"/>
+          <polygon points="33,45 34.5,48.5 36,45" fill="#fef08a"/>
+        </svg>`,
+      global: `
+        <svg viewBox="0 0 64 64" class="h-12 w-12 sm:h-14 sm:w-14 drop-shadow-[0_0_14px_rgba(168,85,247,0.5)]" fill="none">
+          <defs>
+            <linearGradient id="globalGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="50%" stop-color="#c084fc"/>
+              <stop offset="100%" stop-color="#facc15"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#0b0d1c" stroke="url(#globalGrad)" stroke-width="2.5"/>
+          <circle cx="32" cy="33" r="15" stroke="url(#globalGrad)" stroke-width="2.2"/>
+          <ellipse cx="32" cy="33" rx="7" ry="15" stroke="url(#globalGrad)" stroke-width="1.8"/>
+          <line x1="17" y1="33" x2="47" y2="33" stroke="url(#globalGrad)" stroke-width="1.8"/>
+          <path d="M23 16 L27 21 L32 15 L37 21 L41 16" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+    };
+
+    const MINI_LOGOS = {
+      panda: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none"><circle cx="7" cy="7" r="3" fill="#22d3ee"/><circle cx="17" cy="7" r="3" fill="#10b981"/><circle cx="12" cy="13" r="7.5" fill="#f8fafc"/><circle cx="9.5" cy="12" r="1.7" fill="#0f172a"/><circle cx="14.5" cy="12" r="1.7" fill="#0f172a"/><circle cx="12" cy="15" r="1.2" fill="#0f172a"/></svg>`,
+      tiger: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none"><polygon points="12,2 21,8 19,19 12,22 5,19 3,8" fill="#facc15"/><path d="M7 10 L10 11 M17 10 L14 11 M9 16 L12 14.5 L15 16" stroke="#090805" stroke-width="2" stroke-linecap="round"/></svg>`,
+      global: `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none"><circle cx="12" cy="12" r="9" stroke="#c084fc" stroke-width="2"/><path d="M3 12 H21 M12 3 C15 6 15 18 12 21 C9 18 9 6 12 3 Z" stroke="#22d3ee" stroke-width="1.6"/></svg>`
+    };
+
+    function icon(name, cls = 'w-4 h-4') {
+      const paths = {
+        upload: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/>',
+        chart: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>',
+        swords: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 14.5L4 20H3v-1l5.5-5.5"/>',
+        sparkles: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+        lock: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
+        bot: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-3 0v3m-6 4h12a2 2 0 012 2v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5a2 2 0 012-2zm3 4h.01M15 14h.01"/>',
+        userPlus: '<path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm11-3v6m3-3h-6"/>',
+        trash: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>',
+        diamond: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/>',
+        clock: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+        target: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 6a4 4 0 100 8 4 4 0 000-8zm0 3a1 1 0 100 2 1 1 0 000-2z"/>',
+        search: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>',
+        calendar: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>',
+        edit: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>',
+        copy: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>',
+        note: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        scale: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>',
+        download: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>',
+        folderOpen: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"/>'
+      };
+      return `<svg class="${cls}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${paths[name] || ''}</svg>`;
+    }
+
+    // ==========================================
+    // 2. STATE & PERSISTENCE (CLEAN EMPTY TEMPLATE BY DEFAULT)
+    // ==========================================
+    const MIN_GOAL = 5000;
+    const STORAGE_KEY = 'andes_network_hub_v5';
+
+    let state = {
+      agency: 'panda',
+      tab: 'dashboard',
+      creators: [],
+      battles: [],
+      customMessages: []
+    };
+
+    // ==========================================
+    // INDEXEDDB + LOCALSTORAGE + RESPALDO JSON
+    // ==========================================
+    const IDB_NAME = 'AndesNetworkHubDB';
+    const IDB_STORE = 'appState';
+    const IDB_VERSION = 1;
+
+    function openAndesDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB no soportado'));
+          return;
+        }
+        const request = indexedDB.open(IDB_NAME, IDB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function readFromIndexedDB() {
+      try {
+        const db = await openAndesDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get('mainState');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function writeToIndexedDB(dataObj) {
+      try {
+        const db = await openAndesDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.put(dataObj, 'mainState');
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function applyDefaultGiftsRule() {
+      if (!Array.isArray(state.creators)) return;
+      state.creators.forEach(c => {
+        if (hasAutoGiftsByJoinDate(c.joinDate) && !c.giftsManualOverride) {
+          c.gift1Delivered = true;
+          c.gift2Delivered = true;
+          if (!c.gift1Date) c.gift1Date = c.joinDate || '2026-11-01';
+          if (!c.gift2Date) c.gift2Date = addDaysISO(c.gift1Date, 15) || '2026-11-16';
+        }
+      });
+    }
+
+    async function loadState() {
+      const idbData = await readFromIndexedDB();
+      if (idbData && typeof idbData === 'object') {
+        state = { ...state, ...idbData };
+        applyDefaultGiftsRule();
+        return;
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          applyDefaultGiftsRule();
+          await writeToIndexedDB(state);
+        }
+      } catch (e) {
+        console.warn('Error loading state:', e);
+      }
+    }
+
+    function saveState() {
+      const snapshot = JSON.parse(JSON.stringify(state));
+      writeToIndexedDB(snapshot);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (e) {
+        console.warn('Error saving localStorage mirror:', e);
+      }
+    }
+
+    function exportJsonBackup() {
+      const payload = {
+        app: 'Andes Network Hub',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Respaldo_Andes_Hub_${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON descargado');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedData = parsed && parsed.data ? parsed.data : parsed;
+          if (!importedData || typeof importedData !== 'object') {
+            showToast('El archivo JSON no tiene un formato válido');
+            return;
+          }
+          state = {
+            ...state,
+            agency: importedData.agency || state.agency,
+            tab: importedData.tab || state.tab,
+            creators: Array.isArray(importedData.creators) ? importedData.creators : [],
+            battles: Array.isArray(importedData.battles) ? importedData.battles : [],
+            customMessages: Array.isArray(importedData.customMessages) ? importedData.customMessages : []
+          };
+          saveState();
+          setAgency(state.agency);
+          setTab(state.tab);
+          showToast(`Respaldo restaurado (${state.creators.length} creadores)`);
+        } catch (err) {
+          console.error(err);
+          showToast('Error al leer el archivo de respaldo');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (!confirm('¿Seguro que deseas vaciar todos los creadores, batallas y mensajes personalizados cargados?')) return;
+      state.creators = [];
+      state.battles = [];
+      state.customMessages = [];
+      saveState();
+      clearCustomMsgForm();
+      renderAll();
+      showToast('Base vaciada correctamente');
+    }
+
+    // ==========================================
+    // 3. 20 RECRUITMENT TEMPLATES (STYLE OF KOCI)
+    // ==========================================
+    const RECRUITMENT_TEMPLATES = [
+      "Oliwis! 👀 Veo que aún no tienes agencia. Soy {manager}, manager de {agency}. Estamos buscando nuevos talentos para apoyarlos con eventos, torneos gamer, soporte ante restricciones/hackeos y asesorías personalizadas. Además, puedes recibir comisiones de $10 hasta $1,050 USD 💸 y ganar $5 hasta $800 USD recomendando nuevos talentos 🔥 Y por entrar, te doy 2 regaliños 🎁. ¿Te cuento un poquito más? 🫶🏻",
+      "¡Holaa! ✨ Me encantó la vibra de tu LIVE. Soy {manager} de {agency} 💎 y noté que estás transmitiendo sin agencia. Nosotros te respaldamos con protección contra baneos injustos, eventos oficiales, bonos en dólares ($10 a $1,050 USD) y 2 regalos de bienvenida 🎁. ¿Te gustaría saber cómo funciona sin compromiso? 👀",
+      "¡Oliwis crack! 🔥 Qué buen contenido haces en LIVE. Soy {manager}, manager en {agency}. Estamos reclutando creadores con potencial para darles impulso, batallas oficiales, soporte técnico 24/7 y comisiones extras en USD 💸. Aparte tienes 2 regaliños al unirte 🎁. ¿Te paso la info rapidito? 🫶🏻",
+      "¡Hola! 👋🏻 Estuve viendo tu directo y tienes muchísimo carisma para crecer en TikTok LIVE. Soy {manager} de {agency} 🚀. Te ayudamos a monetizar mejor con metas mensuales desde $10 hasta $1,050 USD, asesoría 1 a 1 y 2 regalos de bienvenida 🎁. ¿Conversamos un ratito? ✨",
+      "¡Oliwis! 👀✨ Vi que aún no tienes respaldo de agencia en tus lives. Soy {manager} de {agency} y me gustaría invitarte a nuestro equipo: tenemos torneos, eventos con premios, soporte ante restricciones y bonos en dólares 💸 + 2 regaliños por ingresar 🎁. ¿Te cuento más? 🫶🏻",
+      "¡Buenas! 🙌🏻 Me gustó mucho cómo interactúas con tu chat. Soy {manager}, manager de {agency} 💎. Estamos sumando creadores activos para brindarles acompañamiento real, batallas programadas, protección de cuenta y comisiones de hasta $1,050 USD 🔥. ¡Y te llevas 2 regalos de entrada! 🎁 ¿Te interesa?",
+      "¡Oliwis! 💫 ¿Cómo estás? Soy {manager} de {agency}. Noté que haces buenos lives y aún estás libre de agencia. Con nosotros no pierdes ni un centavo de tus regalos y ganas bonos extras en USD 💸, soporte directo con TikTok y 2 regaliños de bienvenida 🎁. ¿Te explico? 🫶🏻",
+      "¡Holaa! 🎮 Vi tu transmisión y encajas súper bien con nuestra comunidad en {agency}. Soy {manager} y estamos armando equipo para eventos, torneos gamer y batallas oficiales, con incentivos de $10 a $1,050 USD 💸 y 2 regalos por unirte 🎁. ¿Te mando los detalles? 👀",
+      "¡Oliwis! 🌟 Tienes súper buena energía en cámara. Soy {manager}, manager de {agency}. Si aún no tienes agencia, te podemos apoyar con crecimiento, estrategias para subir tus diamantes, soporte anti-restricciones y bonos en dólares 💸 + 2 regaliños 🎁. ¿Te cuento cómo entrar? 🫶🏻",
+      "¡Hola! 👀 Pasaba por tu LIVE y vi que tienes mucho potencial. Soy {manager} de {agency} 🚀. Te ofrecemos asesoría personalizada, acceso a campañas oficiales de TikTok, comisiones de $10 hasta $1,050 USD y 2 regalos de bienvenida 🎁. ¿Charlamos un momento? ✨",
+      "¡Oliwis! 💖 Qué lindo ambiente tienes en tu sala. Soy {manager} de {agency} y me encantaría tenerte en nuestro roster. Te apoyamos con eventos exclusivos, respaldo ante cualquier bloqueo, bonos mensuales en USD 💸 y 2 regaliños al ingresar 🎁. ¿Te cuento un poquito más? 🫶🏻",
+      "¡Hola crack! ⚡ Estuve viendo tu directo y vi que aún no cuentas con agencia. Soy {manager} de {agency} 💎. Aquí te ayudamos a escalar tus metas con batallas oficiales, programa de referidos ($5 a $800 USD) y bonos propios de hasta $1,050 USD 🔥 + 2 regalos 🎁. ¿Te interesa?",
+      "¡Oliwis! 👀✨ ¿Sabías que puedes ganar bonos extras en dólares por hacer los mismos lives que ya haces? Soy {manager} de {agency}. Te damos soporte, eventos, protección de cuenta y 2 regaliños de bienvenida al unirte 🎁. ¿Te explico sin compromiso? 🫶🏻",
+      "¡Holaa! 🌈 Me quedé viendo tu LIVE y me pareció súper entretenido. Soy {manager}, manager en {agency}. Estamos buscando talentos como tú para impulsar su cuenta con torneos, asesorías, comisiones en USD 💸 y 2 regalos de bienvenida 🎁. ¿Te mando info? 👀",
+      "¡Oliwis! 🔥 Vi que le pones muchas ganas a tus transmisiones. Soy {manager} de {agency} y queremos apoyarte para que llegues más lejos: soporte técnico directo, eventos especiales, bonos de $10 a $1,050 USD 💸 y 2 regaliños por entrar 🎁. ¿Hablamos? 🫶🏻",
+      "¡Hola! 👋🏻✨ Qué buen directo te estás mandando. Soy {manager} de {agency} 💎. Como veo que aún no tienes agencia, te invito a sumarte: cero costos, conservación total de tus diamantes, premios en USD y 2 regalos de bienvenida 🎁. ¿Te cuento cómo funciona? 😊",
+      "¡Oliwis! 🎯 Tienes todo el perfil para destacar en las campañas de este mes en {agency}. Soy {manager} y te ayudo paso a paso con horarios, dinámicas de batallas, soporte ante restricciones y bonos en dólares 💸 + 2 regaliños 🎁. ¿Te gustaría saber más? 🫶🏻",
+      "¡Holaa! 🚀 Vi tu transmisión y me encantaría invitarte a formar parte de {agency}. Soy {manager} 👋🏻. Apoyamos a nuestros creadores con eventos, torneos, ganancias por referidos ($5 a $800 USD) y bonos mensuales 💸, además de 2 regalos al entrar 🎁. ¿Te paso los detalles?",
+      "¡Oliwis! 👀💫 Qué buena vibra transmites en vivo. Soy {manager}, manager de {agency}. Estamos abriendo cupos para nuevos creadores con acompañamiento personalizado, respaldo en TikTok LIVE, comisiones en USD 💸 y 2 regaliños de bienvenida 🎁. ¿Te cuento un poquito más? 🫶🏻",
+      "¡Hola! 🌟 Estuve en tu LIVE hace un ratito y vi que estás sin agencia. Soy {manager} de {agency} 💎. Te ofrecemos soporte real, batallas oficiales, incentivos de $10 hasta $1,050 USD por tus metas y 2 regalos por sumarte al equipo 🎁. ¿Conversamos? 🔥"
+    ];
+
+    // ==========================================
+    // 4. DATE, GIFT & ANALYTICS HELPERS
+    // ==========================================
+    function formatNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString('en-US');
+    }
+
+    function parseDurationToHours(str) {
+      if (!str || str === '-' || str === '0s') return 0;
+      if (typeof str === 'number') return Number(str.toFixed(2));
+      const s = String(str);
+      const h = s.match(/(\d+)\s*h/i);
+      const m = s.match(/(\d+)\s*min/i);
+      const sec = s.match(/(\d+)\s*s/i);
+      const hrs = h ? parseInt(h[1], 10) : 0;
+      const mins = m ? parseInt(m[1], 10) : 0;
+      const secs = sec ? parseInt(sec[1], 10) : 0;
+      return Number((hrs + mins / 60 + secs / 3600).toFixed(2));
+    }
+
+    function isNewDecemberCreator(joinDate) {
+      if (!joinDate) return false;
+      const clean = String(joinDate).trim();
+      return /^\d{4}-12-\d{2}/.test(clean);
+    }
+
+    function hasAutoGiftsByJoinDate(joinDate) {
+      if (!joinDate) return true; // Si no hay fecha, asumimos anterior a Nov 22
+      const clean = String(joinDate).trim().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return true;
+      return clean < '2026-11-22';
+    }
+
+    function addDaysISO(dateStr, days) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return '';
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      dt.setUTCDate(dt.getUTCDate() + days);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function diffDaysFromToday(targetISO) {
+      if (!targetISO) return null;
+      const now = new Date();
+      const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const parts = targetISO.split('-').map(Number);
+      const targetUTC = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      return Math.round((targetUTC - todayUTC) / (1000 * 60 * 60 * 24));
+    }
+
+    function getGiftStatus(creator) {
+      const g1Done = !!creator.gift1Delivered;
+      const g1Date = creator.gift1Date || creator.joinDate || '';
+      const g2Done = !!creator.gift2Delivered;
+      const g2DueDate = g1Date ? addDaysISO(g1Date, 15) : '';
+      const daysDiff = g2DueDate ? diffDaysFromToday(g2DueDate) : null;
+
+      let g2Label = 'Requiere Regalo 1';
+      let g2Tone = 'slate';
+      let isDueOrOverdue = false;
+
+      if (g2Done) {
+        g2Label = 'Regalo 2 Entregado';
+        g2Tone = 'emerald';
+      } else if (g1Done && daysDiff !== null) {
+        if (daysDiff > 0) {
+          g2Label = `Faltan ${daysDiff} día${daysDiff === 1 ? '' : 's'}`;
+          g2Tone = daysDiff <= 3 ? 'amber' : 'cyan';
+          if (daysDiff <= 3) isDueOrOverdue = true;
+        } else if (daysDiff === 0) {
+          g2Label = '¡Vence hoy (Día 15)!';
+          g2Tone = 'amber';
+          isDueOrOverdue = true;
+        } else {
+          const overdue = Math.abs(daysDiff);
+          g2Label = `Venció por ${overdue} día${overdue === 1 ? '' : 's'}`;
+          g2Tone = 'rose';
+          isDueOrOverdue = true;
+        }
+      } else if (!g1Done && g1Date) {
+        g2Label = `2do a los 15d (${g2DueDate})`;
+      }
+
+      return { g1Done, g1Date, g2Done, g2DueDate, daysDiff, g2Label, g2Tone, isDueOrOverdue };
+    }
+
+    // ==========================================
+    // 5. AGENCY THEME & NAVIGATION
+    // ==========================================
+    function setAgency(agency) {
+      state.agency = agency;
+      saveState();
+
+      document.body.classList.remove('theme-panda', 'theme-tiger', 'theme-global');
+      document.body.classList.add(`theme-${agency}`);
+
+      const titleEl = document.getElementById('brandTitle');
+      const badgeEl = document.getElementById('brandBadge');
+      const subEl = document.getElementById('brandSubtitle');
+      const logoEl = document.getElementById('brandLogoContainer');
+
+      if (agency === 'panda') {
+        titleEl.textContent = 'ANDES PANDA';
+        badgeEl.textContent = 'Andes Panda Network';
+        subEl.textContent = 'Panel de Control TikTok LIVE Backstage • Corte Diciembre 2026';
+        logoEl.innerHTML = LOGOS.panda;
+      } else if (agency === 'tiger') {
+        titleEl.textContent = 'ANDES TIGER';
+        badgeEl.textContent = 'Andes Tiger Elite';
+        subEl.textContent = 'Panel Dorado TikTok LIVE Backstage • Corte Diciembre 2026';
+        logoEl.innerHTML = LOGOS.tiger;
+      } else {
+        titleEl.textContent = 'ANDES NETWORK HUB';
+        badgeEl.textContent = 'Consolidado Global';
+        subEl.textContent = 'Visión Unificada Andes Panda + Andes Tiger • Corte Diciembre 2026';
+        logoEl.innerHTML = LOGOS.global;
+      }
+
+      ['panda', 'tiger', 'global'].forEach(key => {
+        const btn = document.getElementById(`btnAgency${key.charAt(0).toUpperCase() + key.slice(1)}`);
+        if (key === agency) {
+          btn.className = 'flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold bg-brand-soft text-brand border border-brand shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className = 'flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer';
+        }
+      });
+
+      renderAll();
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      saveState();
+
+      ['dashboard', 'battles', 'notes'].forEach(t => {
+        const view = document.getElementById(`view${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = 'inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold bg-brand-soft text-brand border border-brand transition-all cursor-pointer';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer';
+        }
+      });
+
+      if (tab === 'battles') renderBattles();
+      if (tab === 'notes') renderNotesAndTemplates();
+    }
+
+    // ==========================================
+    // 6. RENDER DASHBOARD, KPIS & TABLE
+    // ==========================================
+    function getScopedCreators() {
+      if (state.agency === 'global') return state.creators;
+      return state.creators.filter(c => c.agency === state.agency);
+    }
+
+    function renderAll() {
+      const scoped = getScopedCreators();
+
+      const compBanner = document.getElementById('globalComparisonBanner');
+      if (state.agency === 'global') {
+        compBanner.classList.remove('hidden');
+        const pandaD = state.creators.filter(c => c.agency === 'panda').reduce((s, c) => s + (c.diamonds || 0), 0);
+        const tigerD = state.creators.filter(c => c.agency === 'tiger').reduce((s, c) => s + (c.diamonds || 0), 0);
+        const sumD = pandaD + tigerD;
+        const pPct = sumD > 0 ? ((pandaD / sumD) * 100).toFixed(1) : '50.0';
+        const tPct = sumD > 0 ? ((tigerD / sumD) * 100).toFixed(1) : '50.0';
+
+        document.getElementById('compPandaDiamonds').textContent = formatNum(pandaD);
+        document.getElementById('compTigerDiamonds').textContent = formatNum(tigerD);
+        document.getElementById('compPandaPct').textContent = `${pPct}%`;
+        document.getElementById('compTigerPct').textContent = `${tPct}%`;
+        document.getElementById('compBarPanda').style.width = `${sumD > 0 ? pPct : 50}%`;
+        document.getElementById('compBarTiger').style.width = `${sumD > 0 ? tPct : 50}%`;
+      } else {
+        compBanner.classList.add('hidden');
+      }
+
+      const totalDiamonds = scoped.reduce((s, c) => s + (c.diamonds || 0), 0);
+      const prevDiamonds = scoped.reduce((s, c) => s + (c.prevDiamonds || 0), 0);
+      const pkDiamonds = scoped.reduce((s, c) => s + (c.pkDiamonds || 0), 0);
+      const pkMatches = scoped.reduce((s, c) => s + (c.pkMatches || 0), 0);
+      const totalHours = scoped.reduce((s, c) => s + (c.liveHours || 0), 0);
+      const totalDays = scoped.reduce((s, c) => s + (c.validDays || 0), 0);
+
+      const newDecList = scoped.filter(c => isNewDecemberCreator(c.joinDate));
+      const newDecDiamonds = newDecList.reduce((s, c) => s + (c.diamonds || 0), 0);
+      const veteranCount = scoped.length - newDecList.length;
+
+      const met5kCount = scoped.filter(c => (c.diamonds || 0) >= MIN_GOAL).length;
+      const missing5kCount = scoped.length - met5kCount;
+      const totalShortfall = scoped.reduce((s, c) => s + Math.max(0, MIN_GOAL - (c.diamonds || 0)), 0);
+
+      const deltaPct = prevDiamonds > 0 ? (((totalDiamonds - prevDiamonds) / prevDiamonds) * 100).toFixed(1) : '0.0';
+      const deltaBadge = document.getElementById('kpiDeltaBadge');
+      if (Number(deltaPct) > 0) {
+        deltaBadge.textContent = `+${deltaPct}% ▲`;
+        deltaBadge.className = 'rounded-md px-2 py-0.5 font-bold bg-emerald-500/20 text-emerald-300';
+      } else if (Number(deltaPct) < 0) {
+        deltaBadge.textContent = `${deltaPct}% ▼`;
+        deltaBadge.className = 'rounded-md px-2 py-0.5 font-bold bg-rose-500/20 text-rose-300';
+      } else {
+        deltaBadge.textContent = '0.0%';
+        deltaBadge.className = 'rounded-md px-2 py-0.5 font-bold bg-slate-800 text-slate-300';
+      }
+
+      document.getElementById('kpiTotalDiamonds').textContent = `${formatNum(totalDiamonds)} 💎`;
+      document.getElementById('kpiPrevDiamonds').textContent = formatNum(prevDiamonds);
+      document.getElementById('kpiPkDiamonds').textContent = `${formatNum(pkDiamonds)} 💎`;
+      document.getElementById('kpiPkShare').textContent = totalDiamonds > 0 ? `${((pkDiamonds / totalDiamonds) * 100).toFixed(1)}%` : '0%';
+      document.getElementById('kpiPkMatches').textContent = formatNum(pkMatches);
+      document.getElementById('kpiLiveHours').textContent = `${totalHours.toFixed(1)} h`;
+      document.getElementById('kpiValidDays').textContent = formatNum(totalDays);
+      document.getElementById('kpiNewDiamonds').textContent = `${formatNum(newDecDiamonds)} 💎`;
+      document.getElementById('kpiNewCount').textContent = newDecList.length;
+      document.getElementById('kpiVeteranCount').textContent = veteranCount;
+      document.getElementById('kpiGoalMet').textContent = met5kCount;
+      document.getElementById('kpiGoalMissing').textContent = missing5kCount;
+      document.getElementById('kpiTotalShortfall').textContent = `${formatNum(totalShortfall)} 💎`;
+
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const cohort = document.getElementById('filterCohort').value;
+      const goalFilter = document.getElementById('filterGoal').value;
+      const giftFilter = document.getElementById('filterGift').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      let filtered = scoped.filter(c => {
+        if (q && !(c.name || '').toLowerCase().includes(q) && !(c.id || '').toLowerCase().includes(q) && !(c.group || '').toLowerCase().includes(q)) {
+          return false;
+        }
+        const isNew = isNewDecemberCreator(c.joinDate);
+        if (cohort === 'new_dec' && !isNew) return false;
+        if (cohort === 'veteran' && isNew) return false;
+
+        const d = c.diamonds || 0;
+        const pGoal = c.goal || MIN_GOAL;
+        if (goalFilter === 'met_5k' && d < MIN_GOAL) return false;
+        if (goalFilter === 'missing_5k' && d >= MIN_GOAL) return false;
+        if (goalFilter === 'met_personal' && d < pGoal) return false;
+
+        const gs = getGiftStatus(c);
+        if (giftFilter === 'g1_pending' && gs.g1Done) return false;
+        if (giftFilter === 'g2_due' && !gs.isDueOrOverdue) return false;
+        if (giftFilter === 'g2_done' && !(gs.g1Done && gs.g2Done)) return false;
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'diamonds_desc') return (b.diamonds || 0) - (a.diamonds || 0);
+        if (sortBy === 'diamonds_asc') return (a.diamonds || 0) - (b.diamonds || 0);
+        if (sortBy === 'prev_desc') return (b.prevDiamonds || 0) - (a.prevDiamonds || 0);
+        if (sortBy === 'prev_asc') return (a.prevDiamonds || 0) - (b.prevDiamonds || 0);
+        if (sortBy === 'pk_desc') return (b.pkDiamonds || 0) - (a.pkDiamonds || 0);
+        if (sortBy === 'hours_desc') return (b.liveHours || 0) - (a.liveHours || 0);
+        if (sortBy === 'shortfall_asc') {
+          const sa = Math.max(0, MIN_GOAL - (a.diamonds || 0));
+          const sb = Math.max(0, MIN_GOAL - (b.diamonds || 0));
+          return sa - sb;
+        }
+        return 0;
+      });
+
+      const tbody = document.getElementById('creatorsTableBody');
+      const mobileCards = document.getElementById('creatorsMobileCards');
+      const emptyBox = document.getElementById('emptyStateBox');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        if (mobileCards) mobileCards.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+        tbody.innerHTML = filtered.map(c => renderCreatorRow(c)).join('');
+        if (mobileCards) mobileCards.innerHTML = filtered.map(c => renderCreatorMobileCard(c)).join('');
+      }
+
+      document.getElementById('battleCountBadge').textContent = state.battles.length;
+    }
+
+    function renderCreatorRow(c) {
+      const d = c.diamonds || 0;
+      const prev = c.prevDiamonds || 0;
+      const pk = c.pkDiamonds || 0;
+      const pGoal = Math.max(MIN_GOAL, c.goal || MIN_GOAL);
+      const isNew = isNewDecemberCreator(c.joinDate);
+
+      const agencyPill = c.agency === 'panda'
+        ? `<span class="rounded bg-cyan-500/15 border border-cyan-400/30 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">PANDA</span>`
+        : `<span class="rounded bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">TIGER</span>`;
+
+      const cohortPill = isNew
+        ? `<span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">✨ NUEVO DIC</span>`
+        : `<span class="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">Ing: ${c.joinDate || '≤ Nov'}</span>`;
+
+      let varHtml = `<span class="text-slate-500 text-xs">Sin base Nov</span>`;
+      if (prev > 0) {
+        const pct = (((d - prev) / prev) * 100).toFixed(1);
+        const cls = Number(pct) >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const arrow = Number(pct) >= 0 ? '▲' : '▼';
+        varHtml = `
+          <div class="font-bold ${cls} text-xs">${Number(pct) >= 0 ? '+' : ''}${pct}% ${arrow}</div>
+          <div class="text-[11px] text-slate-500">Nov: ${formatNum(prev)}</div>
+        `;
+      }
+
+      const pct5k = Math.min(100, Math.round((d / MIN_GOAL) * 100));
+      const missing5k = Math.max(0, MIN_GOAL - d);
+      const pctPersonal = Math.min(100, Math.round((d / pGoal) * 100));
+      const status5kHtml = missing5k === 0
+        ? `<span class="text-emerald-400 font-bold">✓ 5K Cumplido</span>`
+        : `<span class="text-amber-300 font-semibold">Faltan ${formatNum(missing5k)} 💎</span>`;
+
+      const gs = getGiftStatus(c);
+      const g1BtnClass = gs.g1Done
+        ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300'
+        : 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/10';
+
+      const g2ToneMap = {
+        emerald: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+        cyan: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
+        amber: 'bg-amber-500/20 border-amber-400/45 text-amber-300',
+        rose: 'bg-rose-500/20 border-rose-400/45 text-rose-300',
+        slate: 'bg-white/5 border-white/10 text-slate-400'
+      };
+
+      return `
+        <tr class="hover:bg-white/[0.03] transition-colors">
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-white flex items-center gap-1.5">
+              <span>@${c.name}</span>
+              ${state.agency === 'global' ? agencyPill : ''}
+            </div>
+            <div class="mt-1 flex flex-wrap items-center gap-1.5">
+              ${cohortPill}
+              ${c.group ? `<span class="text-[11px] text-slate-500">• ${c.group}</span>` : ''}
+            </div>
+          </td>
+
+          <td class="py-3.5 px-3 text-right">
+            <div class="font-extrabold text-white">${formatNum(d)} 💎</div>
+            <div class="text-[11px] text-slate-400">${pct5k}% de 5K</div>
+          </td>
+
+          <td class="py-3.5 px-3 text-right">
+            ${varHtml}
+          </td>
+
+          <td class="py-3.5 px-3 text-right">
+            <div class="font-bold text-rose-300">${formatNum(pk)} 💎</div>
+            <div class="text-[11px] text-slate-400">${c.pkMatches || 0} partidas</div>
+          </td>
+
+          <td class="py-3.5 px-3 text-center">
+            <div class="font-semibold text-sky-300">${c.liveHoursStr || ((c.liveHours || 0).toFixed(1) + 'h')}</div>
+            <div class="text-[11px] text-slate-400">${c.validDays || 0} días válidos</div>
+          </td>
+
+          <td class="py-3.5 px-3 min-w-[210px]">
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              ${status5kHtml}
+              <span class="text-slate-400">Meta Pers: <strong class="text-slate-200">${formatNum(pGoal)}</strong></span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${missing5k === 0 ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${pctPersonal}%"></div>
+            </div>
+          </td>
+
+          <td class="py-3.5 px-3">
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleGift1('${c.id}')" class="rounded-lg border px-2 py-1 text-[11px] font-semibold transition-all cursor-pointer ${g1BtnClass}" title="Clic para marcar/desmarcar Regalo 1">
+                ${gs.g1Done ? '🎁 R1 ✓' : '🎁 R1 Pend.'}
+              </button>
+              <button onclick="toggleGift2('${c.id}')" class="rounded-lg border px-2 py-1 text-[11px] font-semibold transition-all cursor-pointer ${g2ToneMap[gs.g2Tone]}" title="Clic para marcar/desmarcar Regalo 2 (+15 días)">
+                ${gs.g2Done ? '🎀 R2 ✓' : `🎀 ${gs.g2Label}`}
+              </button>
+              <button onclick="openGiftModal('${c.id}')" class="rounded-lg border border-white/10 bg-white/5 hover:bg-white/15 p-1.5 text-slate-300 cursor-pointer" title="Coordinar fechas de regalos">
+                ${icon('calendar', 'w-3.5 h-3.5')}
+              </button>
+            </div>
+          </td>
+
+          <td class="py-3.5 px-4 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="openGoalBotForCreator('${c.id}')" class="rounded-lg border border-purple-400/35 bg-purple-500/15 hover:bg-purple-500/25 p-1.5 text-purple-200 cursor-pointer" title="Calcular meta IA y mensaje lindo">
+                ${icon('bot', 'w-4 h-4')}
+              </button>
+              <button onclick="openCreatorModal('${c.id}')" class="rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 p-1.5 text-slate-200 cursor-pointer" title="Editar creador o meta personal">
+                ${icon('edit', 'w-4 h-4')}
+              </button>
+              <button onclick="deleteCreator('${c.id}')" class="rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 p-1.5 text-rose-300 cursor-pointer" title="Eliminar creador">
+                ${icon('trash', 'w-4 h-4')}
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderCreatorMobileCard(c) {
+      const d = c.diamonds || 0;
+      const prev = c.prevDiamonds || 0;
+      const pk = c.pkDiamonds || 0;
+      const pGoal = Math.max(MIN_GOAL, c.goal || MIN_GOAL);
+      const isNew = isNewDecemberCreator(c.joinDate);
+
+      const agencyPill = c.agency === 'panda'
+        ? `<span class="rounded bg-cyan-500/15 border border-cyan-400/30 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">PANDA</span>`
+        : `<span class="rounded bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">TIGER</span>`;
+
+      const cohortPill = isNew
+        ? `<span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">✨ NUEVO DIC</span>`
+        : `<span class="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">Ing: ${c.joinDate || '≤ Nov'}</span>`;
+
+      let varBadge = `<span class="text-[11px] text-slate-500">Sin base Nov</span>`;
+      if (prev > 0) {
+        const pct = (((d - prev) / prev) * 100).toFixed(1);
+        const cls = Number(pct) >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const arrow = Number(pct) >= 0 ? '▲' : '▼';
+        varBadge = `<span class="font-bold ${cls} text-[11px]">${Number(pct) >= 0 ? '+' : ''}${pct}% ${arrow} <span class="text-slate-400 font-normal">(Nov: ${formatNum(prev)})</span></span>`;
+      }
+
+      const missing5k = Math.max(0, MIN_GOAL - d);
+      const pctPersonal = Math.min(100, Math.round((d / pGoal) * 100));
+      const status5kHtml = missing5k === 0
+        ? `<span class="text-emerald-400 font-bold">✓ 5K Cumplido</span>`
+        : `<span class="text-amber-300 font-semibold">Faltan ${formatNum(missing5k)} 💎</span>`;
+
+      const gs = getGiftStatus(c);
+      const g1BtnClass = gs.g1Done
+        ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300'
+        : 'bg-white/5 border-white/15 text-slate-300';
+
+      const g2ToneMap = {
+        emerald: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+        cyan: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
+        amber: 'bg-amber-500/20 border-amber-400/45 text-amber-300',
+        rose: 'bg-rose-500/20 border-rose-400/45 text-rose-300',
+        slate: 'bg-white/5 border-white/10 text-slate-400'
+      };
+
+      return `
+        <div class="p-4 space-y-3 hover:bg-white/[0.02]">
+          <!-- Top Row: Username + Actions -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm flex items-center gap-1.5 flex-wrap">
+                <span class="truncate">@${c.name}</span>
+                ${state.agency === 'global' ? agencyPill : ''}
+              </div>
+              <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                ${cohortPill}
+                ${c.group ? `<span class="text-[11px] text-slate-500">• ${c.group}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openGoalBotForCreator('${c.id}')" class="rounded-lg border border-purple-400/35 bg-purple-500/15 p-2 text-purple-200 cursor-pointer" title="Bot Metas IA">
+                ${icon('bot', 'w-4 h-4')}
+              </button>
+              <button onclick="openCreatorModal('${c.id}')" class="rounded-lg border border-white/15 bg-white/5 p-2 text-slate-200 cursor-pointer" title="Editar">
+                ${icon('edit', 'w-4 h-4')}
+              </button>
+              <button onclick="deleteCreator('${c.id}')" class="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-rose-300 cursor-pointer" title="Eliminar">
+                ${icon('trash', 'w-4 h-4')}
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-3 gap-2 rounded-xl bg-black/40 border border-white/5 p-2.5 text-center">
+            <div>
+              <div class="text-[10px] uppercase text-slate-400">Diamantes Dic</div>
+              <div class="font-extrabold text-white text-xs sm:text-sm mt-0.5">${formatNum(d)} 💎</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase text-slate-400">Partidas (PK)</div>
+              <div class="font-bold text-rose-300 text-xs sm:text-sm mt-0.5">${formatNum(pk)} 💎</div>
+              <div class="text-[10px] text-slate-500">${c.pkMatches || 0} PKs</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase text-slate-400">LIVE / Días</div>
+              <div class="font-semibold text-sky-300 text-xs sm:text-sm mt-0.5">${c.liveHoursStr || ((c.liveHours || 0).toFixed(1) + 'h')}</div>
+              <div class="text-[10px] text-slate-500">${c.validDays || 0} días</div>
+            </div>
+          </div>
+
+          <!-- Variation + Goal Progress -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              ${varBadge}
+              ${status5kHtml}
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>Progreso Meta Personal</span>
+              <span>Meta: <strong class="text-slate-200">${formatNum(pGoal)} 💎</strong></span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${missing5k === 0 ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${pctPersonal}%"></div>
+            </div>
+          </div>
+
+          <!-- Welcome Gifts -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="toggleGift1('${c.id}')" class="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer ${g1BtnClass}">
+                ${gs.g1Done ? '🎁 R1 ✓' : '🎁 R1 Pend.'}
+              </button>
+              <button onclick="toggleGift2('${c.id}')" class="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer ${g2ToneMap[gs.g2Tone]}">
+                ${gs.g2Done ? '🎀 R2 ✓' : `🎀 ${gs.g2Label}`}
+              </button>
+            </div>
+            <button onclick="openGiftModal('${c.id}')" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] text-slate-300 cursor-pointer">
+              ${icon('calendar', 'w-3.5 h-3.5')}
+              <span>Fechas</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 7. WELCOME GIFTS LOGIC
+    // ==========================================
+    let activeGiftCreatorId = null;
+
+    function toggleGift1(id) {
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      c.giftsManualOverride = true;
+      c.gift1Delivered = !c.gift1Delivered;
+      if (c.gift1Delivered && !c.gift1Date) {
+        c.gift1Date = c.joinDate || new Date().toISOString().slice(0, 10);
+      }
+      saveState();
+      renderAll();
+      showToast(c.gift1Delivered ? `Regalo 1 marcado para @${c.name}` : `Regalo 1 desmarcado para @${c.name}`);
+    }
+
+    function toggleGift2(id) {
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      c.giftsManualOverride = true;
+      c.gift2Delivered = !c.gift2Delivered;
+      if (c.gift2Delivered && !c.gift2Date) {
+        c.gift2Date = new Date().toISOString().slice(0, 10);
+      }
+      saveState();
+      renderAll();
+      showToast(c.gift2Delivered ? `Regalo 2 marcado para @${c.name}` : `Regalo 2 desmarcado para @${c.name}`);
+    }
+
+    function openGiftModal(id) {
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      activeGiftCreatorId = id;
+      document.getElementById('giftModalSubtitle').textContent = `@${c.name} • Ingreso: ${c.joinDate || 'No registrado'}`;
+      document.getElementById('gift1DeliveredInput').checked = !!c.gift1Delivered;
+      document.getElementById('gift1DateInput').value = c.gift1Date || c.joinDate || new Date().toISOString().slice(0, 10);
+      document.getElementById('gift2DeliveredInput').checked = !!c.gift2Delivered;
+      document.getElementById('gift2DateInput').value = c.gift2Date || '';
+
+      const gs = getGiftStatus(c);
+      document.getElementById('gift2CalcHint').textContent = gs.g2DueDate
+        ? `Fecha límite automática (+15 días): ${gs.g2DueDate} (${gs.g2Label})`
+        : 'Define la fecha del Regalo 1 para calcular los 15 días.';
+
+      const modal = document.getElementById('giftModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGiftModal() {
+      const modal = document.getElementById('giftModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveGiftModal() {
+      const c = state.creators.find(x => x.id === activeGiftCreatorId);
+      if (!c) return;
+      c.giftsManualOverride = true;
+      c.gift1Delivered = document.getElementById('gift1DeliveredInput').checked;
+      c.gift1Date = document.getElementById('gift1DateInput').value;
+      c.gift2Delivered = document.getElementById('gift2DeliveredInput').checked;
+      c.gift2Date = document.getElementById('gift2DateInput').value;
+      saveState();
+      closeGiftModal();
+      renderAll();
+      showToast(`Regalos actualizados para @${c.name}`);
+    }
+
+    // ==========================================
+    // 8. BOT DE METAS INTELIGENTES & MENSAJES LINDOS
+    // ==========================================
+    function calculateSmartNextGoal(creator) {
+      const prev = creator.prevDiamonds || 0;
+      const curr = creator.diamonds || 0;
+      const base = Math.max(prev, curr);
+
+      if (base <= 0) {
+        return {
+          suggested: 5000,
+          reason: 'Aún no registra cierre previo; se establece la meta base de 5,000 💎 para arrancar con fuerza.'
+        };
+      }
+      if (base < 5000) {
+        return {
+          suggested: 5000,
+          reason: `Cerró con ${formatNum(base)} 💎. El siguiente paso natural es alcanzar el mínimo oficial de 5,000 💎.`
+        };
+      }
+      if (base < 15000) {
+        const target = Math.ceil((base * 1.30) / 500) * 500;
+        return {
+          suggested: Math.max(7500, target),
+          reason: `Cerró con ${formatNum(base)} 💎. Se aplica un impulso progresivo de +30% (${formatNum(Math.max(7500, target))} 💎) para subir de nivel sin presionarlo de más.`
+        };
+      }
+      if (base < 50000) {
+        const target = Math.ceil((base * 1.25) / 1000) * 1000;
+        return {
+          suggested: target,
+          reason: `Buen rendimiento previo (${formatNum(base)} 💎). Se proyecta un crecimiento de +25% hacia ${formatNum(target)} 💎.`
+        };
+      }
+      const target = Math.ceil((base * 1.20) / 1000) * 1000;
+      return {
+        suggested: target,
+        reason: `Creador top con ${formatNum(base)} 💎 el mes pasado. Se propone un reto de consolidación +20% (${formatNum(target)} 💎).`
+      };
+    }
+
+    function buildNiceGoalMessage(creator, targetGoal, tone) {
+      const agencyLabel = creator.agency === 'tiger' ? 'Andes Tiger 🐯' : 'Andes Panda 🐼';
+      const prevText = (creator.prevDiamonds || 0) > 0
+        ? `cerraste el mes pasado con ${formatNum(creator.prevDiamonds)} 💎 y demostraste de lo que eres capaz`
+        : `estamos súper felices de tenerte en el equipo y ver tu energía en cada directo`;
+
+      if (tone === 'gamer') {
+        return `¡Qué grande eres @${creator.name}! 🔥 En ${agencyLabel} sabemos que ${prevText}. Este nuevo mes vamos por el siguiente nivel con una meta personal de ${formatNum(targetGoal)} 💎 🚀. ¡Cuenta con todo nuestro apoyo en batallas y eventos para romperla juntos! 💪🏻✨`;
+      }
+      if (tone === 'growth') {
+        return `¡Hola @${creator.name}! 🌟 Queremos felicitarte por tu constancia en ${agencyLabel}: ${prevText}. Para seguir impulsando tu crecimiento y tus bonos este mes, tu nueva meta proyectada es de ${formatNum(targetGoal)} 💎 ✨. ¡Vamos paso a paso, estamos contigo! 🫶🏻`;
+      }
+      return `¡Oliwis @${creator.name}! 🫶🏻✨ Queríamos decirte lo orgullosos que estamos de ti en ${agencyLabel}: ${prevText} 💖. Como sabemos que tienes un potencial enorme y tu comunidad te quiere muchísimo, este mes vamos juntos por una meta súper linda de ${formatNum(targetGoal)} 💎 🌟. ¡Aquí estoy para apoyarte en cada live para que la logres! 🎁💫`;
+    }
+
+    function openGoalBotModal() {
+      const scoped = getScopedCreators();
+      if (scoped.length === 0) {
+        showToast('Primero carga creadores para usar el Bot de Metas');
+        return;
+      }
+      const sel = document.getElementById('botCreatorSelect');
+      sel.innerHTML = scoped.map(c =>
+        `<option value="${c.id}">@${c.name} (${c.agency.toUpperCase()} • Ant: ${formatNum(c.prevDiamonds || 0)} 💎)</option>`
+      ).join('');
+
+      updateBotPreview();
+      const modal = document.getElementById('goalBotModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openGoalBotForCreator(id) {
+      openGoalBotModal();
+      const sel = document.getElementById('botCreatorSelect');
+      if ([...sel.options].some(o => o.value === id)) {
+        sel.value = id;
+        updateBotPreview();
+      }
+    }
+
+    function closeGoalBotModal() {
+      const modal = document.getElementById('goalBotModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateBotPreview() {
+      const id = document.getElementById('botCreatorSelect').value;
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      const tone = document.getElementById('botToneSelect').value;
+      const calc = calculateSmartNextGoal(c);
+
+      document.getElementById('botPrevDiamonds').textContent = `${formatNum(c.prevDiamonds || 0)} 💎`;
+      document.getElementById('botCurrentGoal').textContent = `${formatNum(c.goal || MIN_GOAL)} 💎`;
+      document.getElementById('botCustomGoalInput').value = calc.suggested;
+      document.getElementById('botAnalysisReason').textContent = calc.reason;
+      document.getElementById('botMessageOutput').value = buildNiceGoalMessage(c, calc.suggested, tone);
+    }
+
+    function onBotCustomGoalChange() {
+      const id = document.getElementById('botCreatorSelect').value;
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      const tone = document.getElementById('botToneSelect').value;
+      const customVal = Math.max(0, parseInt(document.getElementById('botCustomGoalInput').value, 10) || 0);
+      document.getElementById('botAnalysisReason').textContent =
+        `Meta personalizada definida manualmente en ${formatNum(customVal)} 💎 (cierre anterior: ${formatNum(c.prevDiamonds || 0)} 💎).`;
+      document.getElementById('botMessageOutput').value = buildNiceGoalMessage(c, customVal, tone);
+    }
+
+    function resetBotSuggestedGoal() {
+      updateBotPreview();
+      showToast('Sugerencia automática restaurada');
+    }
+
+    function regenerateBotMessageOnly() {
+      const id = document.getElementById('botCreatorSelect').value;
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      const tone = document.getElementById('botToneSelect').value;
+      const customVal = Math.max(0, parseInt(document.getElementById('botCustomGoalInput').value, 10) || 0);
+      document.getElementById('botMessageOutput').value = buildNiceGoalMessage(c, customVal, tone);
+    }
+
+    function applyBotGoalToSingle() {
+      const id = document.getElementById('botCreatorSelect').value;
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      const customVal = Math.max(MIN_GOAL, parseInt(document.getElementById('botCustomGoalInput').value, 10) || MIN_GOAL);
+      c.goal = customVal;
+      saveState();
+      renderAll();
+      document.getElementById('botCurrentGoal').textContent = `${formatNum(c.goal)} 💎`;
+      showToast(`Meta de @${c.name} actualizada a ${formatNum(c.goal)} 💎`);
+    }
+
+    function applyBotGoalToAll() {
+      const scoped = getScopedCreators();
+      if (scoped.length === 0) return;
+      scoped.forEach(c => {
+        const calc = calculateSmartNextGoal(c);
+        c.goal = calc.suggested;
+      });
+      saveState();
+      renderAll();
+      updateBotPreview();
+      showToast(`Metas inteligentes aplicadas a ${scoped.length} creadores`);
+    }
+
+    function copyBotMessage() {
+      const txt = document.getElementById('botMessageOutput').value;
+      navigator.clipboard.writeText(txt);
+      showToast('Mensaje motivacional copiado');
+    }
+
+    // ==========================================
+    // 9. EXCEL UPLOAD & PARSING
+    // ==========================================
+    function openUploadModal() {
+      if (state.agency === 'panda' || state.agency === 'tiger') {
+        document.getElementById('uploadAgencySelect').value = state.agency;
+      }
+      const modal = document.getElementById('uploadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      const modal = document.getElementById('uploadModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('excelFileInput').value = '';
+    }
+
+    function handleExcelUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const targetAgency = document.getElementById('uploadAgencySelect').value;
+      const periodType = document.getElementById('uploadPeriodType').value;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+          if (!rows || rows.length === 0) {
+            showToast('El archivo está vacío');
+            return;
+          }
+
+          processBackstageRows(rows, targetAgency, periodType);
+          closeUploadModal();
+          setAgency(targetAgency);
+          showToast(`Cargados ${rows.length} registros en ${targetAgency === 'panda' ? 'Andes Panda' : 'Andes Tiger'}`);
+        } catch (err) {
+          console.error(err);
+          showToast('Error al leer el Excel. Verifica el formato.');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function cleanNumber(val) {
+      if (val === null || val === undefined || val === '-' || val === '') return 0;
+      if (typeof val === 'number') return Math.round(val);
+      const cleaned = String(val).replace(/[^\d.-]/g, '');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : Math.round(num);
+    }
+
+    function pickCol(row, candidates) {
+      const keys = Object.keys(row);
+      for (const cand of candidates) {
+        const exact = keys.find(k => k.trim().toLowerCase() === cand.toLowerCase());
+        if (exact !== undefined && row[exact] !== '') return row[exact];
+      }
+      for (const cand of candidates) {
+        const partial = keys.find(k => k.trim().toLowerCase().includes(cand.toLowerCase()));
+        if (partial !== undefined && row[partial] !== '') return row[partial];
+      }
+      return '';
+    }
+
+    function processBackstageRows(rows, agency, periodType) {
+      rows.forEach((row, idx) => {
+        const rawId = String(pickCol(row, ['ID del creador', 'Creator ID', 'ID']) || '').trim();
+        const rawName = String(pickCol(row, ['Nombre de usuario del creador', 'Nombre de usuario', 'Username', 'Creador']) || '').trim().replace(/^@/, '');
+        if (!rawName && !rawId) return;
+
+        const keyId = rawId || `${agency}_${rawName.toLowerCase()}_${idx}`;
+        const group = String(pickCol(row, ['Grupo', 'Group']) || '').trim();
+        const joinRaw = String(pickCol(row, ['Hora de incorporación', 'Fecha de ingreso', 'Joined']) || '').trim();
+        const joinDate = joinRaw ? joinRaw.split(' ')[0].slice(0, 10) : '';
+
+        const diamonds = cleanNumber(pickCol(row, ['Diamantes']));
+        const pkDiamonds = cleanNumber(pickCol(row, ['Diamantes de partidas', 'Diamantes en partidas']));
+        const pkMatches = cleanNumber(pickCol(row, ['Partidas']));
+        const durRaw = pickCol(row, ['Duración de LIVE', 'Duracion de LIVE']);
+        const liveHours = parseDurationToHours(durRaw);
+        const liveHoursStr = durRaw ? String(durRaw) : `${liveHours}h`;
+        const validDays = cleanNumber(pickCol(row, ['Días válidos de emisiones LIVE', 'Dias validos']));
+
+        const embeddedPrev = cleanNumber(pickCol(row, ['Diamantes en el último mes', 'Diamantes mes pasado']));
+
+        let existing = state.creators.find(c =>
+          c.agency === agency && ((rawId && c.id === rawId) || (rawName && c.name.toLowerCase() === rawName.toLowerCase()))
+        );
+
+        if (!existing) {
+          const effJoin = joinDate || '2026-11-01';
+          const autoGifts = hasAutoGiftsByJoinDate(effJoin);
+          existing = {
+            id: keyId,
+            agency,
+            name: rawName || rawId,
+            group,
+            joinDate: effJoin,
+            diamonds: 0,
+            pkDiamonds: 0,
+            pkMatches: 0,
+            liveHours: 0,
+            liveHoursStr: '0s',
+            validDays: 0,
+            prevDiamonds: 0,
+            goal: MIN_GOAL,
+            gift1Delivered: autoGifts,
+            gift1Date: effJoin,
+            gift2Delivered: autoGifts,
+            gift2Date: autoGifts ? addDaysISO(effJoin, 15) : ''
+          };
+          state.creators.push(existing);
+        }
+
+        if (rawName) existing.name = rawName;
+        if (group) existing.group = group;
+        if (joinDate) {
+          existing.joinDate = joinDate;
+          if (!existing.gift1Date) existing.gift1Date = joinDate;
+          if (hasAutoGiftsByJoinDate(joinDate) && !existing.giftsManualOverride) {
+            existing.gift1Delivered = true;
+            existing.gift2Delivered = true;
+            if (!existing.gift2Date) existing.gift2Date = addDaysISO(existing.gift1Date, 15);
+          }
+        }
+
+        if (periodType === 'previous') {
+          existing.prevDiamonds = diamonds;
+        } else {
+          existing.diamonds = diamonds;
+          existing.pkDiamonds = pkDiamonds;
+          existing.pkMatches = pkMatches;
+          existing.liveHours = liveHours;
+          existing.liveHoursStr = liveHoursStr;
+          existing.validDays = validDays;
+          if (embeddedPrev > 0) {
+            existing.prevDiamonds = embeddedPrev;
+          }
+        }
+      });
+
+      saveState();
+    }
+
+    // ==========================================
+    // 10. MANUAL CREATOR CRUD
+    // ==========================================
+    function openCreatorModal(id = null) {
+      const modal = document.getElementById('creatorModal');
+      const title = document.getElementById('creatorModalTitle');
+      if (id) {
+        const c = state.creators.find(x => x.id === id);
+        if (!c) return;
+        title.textContent = `Editar Creador (@${c.name})`;
+        document.getElementById('editCreatorId').value = c.id;
+        document.getElementById('formAgency').value = c.agency;
+        document.getElementById('formName').value = c.name;
+        document.getElementById('formJoinDate').value = c.joinDate || '2026-12-01';
+        document.getElementById('formGoal').value = c.goal || MIN_GOAL;
+        document.getElementById('formDiamonds').value = c.diamonds || 0;
+        document.getElementById('formPkDiamonds').value = c.pkDiamonds || 0;
+        document.getElementById('formPrevDiamonds').value = c.prevDiamonds || 0;
+        document.getElementById('formLiveHours').value = c.liveHours || 0;
+        document.getElementById('formValidDays').value = c.validDays || 0;
+      } else {
+        title.textContent = 'Agregar Nuevo Creador';
+        document.getElementById('editCreatorId').value = '';
+        document.getElementById('formAgency').value = state.agency === 'tiger' ? 'tiger' : 'panda';
+        document.getElementById('formName').value = '';
+        document.getElementById('formJoinDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('formGoal').value = MIN_GOAL;
+        document.getElementById('formDiamonds').value = 0;
+        document.getElementById('formPkDiamonds').value = 0;
+        document.getElementById('formPrevDiamonds').value = 0;
+        document.getElementById('formLiveHours').value = 0;
+        document.getElementById('formValidDays').value = 0;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCreatorModal() {
+      const modal = document.getElementById('creatorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCreatorForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editCreatorId').value;
+      const agency = document.getElementById('formAgency').value;
+      const name = document.getElementById('formName').value.trim().replace(/^@/, '');
+      const joinDate = document.getElementById('formJoinDate').value;
+      const goal = Math.max(MIN_GOAL, parseInt(document.getElementById('formGoal').value, 10) || MIN_GOAL);
+      const diamonds = Math.max(0, parseInt(document.getElementById('formDiamonds').value, 10) || 0);
+      const pkDiamonds = Math.max(0, parseInt(document.getElementById('formPkDiamonds').value, 10) || 0);
+      const prevDiamonds = Math.max(0, parseInt(document.getElementById('formPrevDiamonds').value, 10) || 0);
+      const liveHours = Math.max(0, parseFloat(document.getElementById('formLiveHours').value) || 0);
+      const validDays = Math.max(0, parseInt(document.getElementById('formValidDays').value, 10) || 0);
+
+      if (editId) {
+        const c = state.creators.find(x => x.id === editId);
+        if (c) {
+          Object.assign(c, {
+            agency, name, joinDate, goal, diamonds, pkDiamonds, prevDiamonds, liveHours,
+            liveHoursStr: `${liveHours.toFixed(1)}h`, validDays
+          });
+        }
+      } else {
+        const autoGifts = hasAutoGiftsByJoinDate(joinDate);
+        state.creators.push({
+          id: 'manual_' + Date.now(),
+          agency, name, group: 'Manual', joinDate, goal, diamonds, pkDiamonds, pkMatches: 0,
+          prevDiamonds, liveHours, liveHoursStr: `${liveHours.toFixed(1)}h`, validDays,
+          gift1Delivered: autoGifts,
+          gift1Date: joinDate,
+          gift2Delivered: autoGifts,
+          gift2Date: autoGifts ? addDaysISO(joinDate, 15) : ''
+        });
+      }
+
+      saveState();
+      closeCreatorModal();
+      renderAll();
+      showToast(`Creador @${name} guardado`);
+    }
+
+    function deleteCreator(id) {
+      if (!confirm('¿Eliminar este creador del panel?')) return;
+      state.creators = state.creators.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+      showToast('Creador eliminado');
+    }
+
+    // ==========================================
+    // 11. OFFICIAL BATTLES SCHEDULE
+    // ==========================================
+    function showBattleCreatorDropdown() {
+      filterBattleCreatorDropdown(true);
+    }
+
+    function filterBattleCreatorDropdown(forceOpen = true) {
+      const input = document.getElementById('battleCreator');
+      const dropdown = document.getElementById('battleCreatorDropdown');
+      if (!input || !dropdown) return;
+
+      const selectedAgency = document.getElementById('battleAgency').value;
+      const query = (input.value || '').toLowerCase().replace(/^@/, '').trim();
+
+      let pool = state.creators.filter(c => c.agency === selectedAgency);
+      if (pool.length === 0) pool = state.creators;
+
+      const matches = pool
+        .filter(c => !query || (c.name || '').toLowerCase().includes(query))
+        .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">Sin coincidencias en creadores importados (se usará "${input.value.trim() || 'texto escrito'}")</div>`;
+      } else {
+        dropdown.innerHTML = matches.map(c => {
+          const tag = c.agency === 'panda'
+            ? `<span class="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">PANDA</span>`
+            : `<span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">TIGER</span>`;
+          return `
+            <button type="button" onmousedown="selectBattleCreator('${c.name.replace(/'/g, "\'")}')" class="w-full px-3 py-2 text-left text-xs hover:bg-white/10 flex items-center justify-between gap-2 transition-colors cursor-pointer">
+              <span class="font-semibold text-white truncate">@${c.name}</span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] text-slate-400">${formatNum(c.diamonds || 0)} 💎</span>
+                ${tag}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (forceOpen) {
+        dropdown.classList.remove('hidden');
+      }
+    }
+
+    function selectBattleCreator(username) {
+      const input = document.getElementById('battleCreator');
+      const dropdown = document.getElementById('battleCreatorDropdown');
+      if (input) input.value = `@${username}`;
+      if (dropdown) dropdown.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const input = document.getElementById('battleCreator');
+      const dropdown = document.getElementById('battleCreatorDropdown');
+      if (!input || !dropdown) return;
+      if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    function saveBattle(e) {
+      e.preventDefault();
+      const battle = {
+        id: 'bat_' + Date.now(),
+        agency: document.getElementById('battleAgency').value,
+        creator: document.getElementById('battleCreator').value.trim(),
+        rival: document.getElementById('battleRival').value.trim(),
+        date: document.getElementById('battleDate').value,
+        time: document.getElementById('battleTime').value,
+        goal: parseInt(document.getElementById('battleGoal').value, 10) || 0,
+        status: 'Programada'
+      };
+      state.battles.unshift(battle);
+      saveState();
+      e.target.reset();
+      document.getElementById('battleDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('battleTime').value = '21:00';
+      document.getElementById('battleGoal').value = 15000;
+      renderBattles();
+      document.getElementById('battleCountBadge').textContent = state.battles.length;
+      showToast('Batalla oficial agendada');
+    }
+
+    function updateBattleStatus(id, status) {
+      const b = state.battles.find(x => x.id === id);
+      if (!b) return;
+      b.status = status;
+      saveState();
+      renderBattles();
+    }
+
+    function deleteBattle(id) {
+      state.battles = state.battles.filter(x => x.id !== id);
+      saveState();
+      renderBattles();
+      document.getElementById('battleCountBadge').textContent = state.battles.length;
+    }
+
+    function renderBattles() {
+      const filter = document.getElementById('battleStatusFilter').value;
+      let list = state.battles;
+      if (state.agency !== 'global') {
+        list = list.filter(b => b.agency === state.agency);
+      }
+      if (filter !== 'all') {
+        list = list.filter(b => b.status === filter);
+      }
+
+      const container = document.getElementById('battlesListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="rounded-xl border border-white/10 bg-black/30 p-8 text-center text-xs sm:text-sm text-slate-400">No hay batallas oficiales registradas en esta vista.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(b => {
+        const badge = b.agency === 'panda'
+          ? `<span class="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300">🐼 PANDA</span>`
+          : `<span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">🐯 TIGER</span>`;
+
+        return `
+          <div class="rounded-xl border border-white/10 bg-black/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                ${badge}
+                <span class="font-bold text-white text-sm">${b.creator}</span>
+                <span class="text-xs text-slate-400">vs</span>
+                <span class="font-semibold text-brand text-xs sm:text-sm">${b.rival}</span>
+              </div>
+              <div class="text-xs text-slate-400">
+                📅 ${b.date} • ⏰ ${b.time} hrs • 🎯 Meta: <strong class="text-slate-200">${formatNum(b.goal)} pts</strong>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="updateBattleStatus('${b.id}', this.value)" class="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white">
+                <option value="Programada" ${b.status === 'Programada' ? 'selected' : ''}>⏳ Programada</option>
+                <option value="Ganada" ${b.status === 'Ganada' ? 'selected' : ''}>🏆 Ganada</option>
+                <option value="Perdida" ${b.status === 'Perdida' ? 'selected' : ''}>❌ Perdida</option>
+              </select>
+              <button onclick="deleteBattle('${b.id}')" class="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300 hover:bg-rose-500/20 cursor-pointer">
+                ${icon('trash', 'w-4 h-4')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 12. CUSTOM MESSAGES & RECRUITMENT TEMPLATES
+    // ==========================================
+    function clearCustomMsgForm() {
+      const t = document.getElementById('customMsgTitleInput');
+      const b = document.getElementById('customMsgBodyInput');
+      if (t) t.value = '';
+      if (b) b.value = '';
+    }
+
+    function saveCustomMessage() {
+      const title = (document.getElementById('customMsgTitleInput').value || '').trim() || 'Mensaje Personalizado';
+      const body = (document.getElementById('customMsgBodyInput').value || '').trim();
+      if (!body) {
+        showToast('Escribe el contenido del mensaje primero');
+        return;
+      }
+      if (!Array.isArray(state.customMessages)) state.customMessages = [];
+      state.customMessages.unshift({
+        id: 'cmsg_' + Date.now(),
+        title,
+        body
+      });
+      saveState();
+      clearCustomMsgForm();
+      renderCustomMessages();
+      showToast('Mensaje personalizado guardado');
+    }
+
+    function copyCustomMsg(id) {
+      const item = (state.customMessages || []).find(m => m.id === id);
+      if (!item) return;
+      const manager = (document.getElementById('recruiterNameInput').value || 'Koci').trim();
+      const agency = document.getElementById('recruiterAgencySelect').value;
+      const resolved = item.body.replace(/\{manager\}/g, manager).replace(/\{agency\}/g, agency);
+      navigator.clipboard.writeText(resolved);
+      showToast(`"${item.title}" copiado al portapapeles`);
+    }
+
+    function deleteCustomMsg(id) {
+      state.customMessages = (state.customMessages || []).filter(m => m.id !== id);
+      saveState();
+      renderCustomMessages();
+      showToast('Mensaje eliminado');
+    }
+
+    function renderCustomMessages() {
+      const container = document.getElementById('customMessagesList');
+      const list = state.customMessages || [];
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-500">Aún no has creado mensajes personalizados.</p>`;
+        return;
+      }
+      const manager = (document.getElementById('recruiterNameInput').value || 'Koci').trim();
+      const agency = document.getElementById('recruiterAgencySelect').value;
+
+      container.innerHTML = list.map(m => {
+        const preview = m.body.replace(/\{manager\}/g, manager).replace(/\{agency\}/g, agency);
+        return `
+          <div class="rounded-xl border border-white/10 bg-black/45 p-3.5 space-y-2.5 hover:border-brand transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-brand truncate">${m.title}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="copyCustomMsg('${m.id}')" class="btn-brand inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] cursor-pointer">
+                  ${icon('copy', 'w-3 h-3')}
+                  <span>Copiar</span>
+                </button>
+                <button onclick="deleteCustomMsg('${m.id}')" class="rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-2 py-1 text-[11px] text-rose-300 cursor-pointer" title="Eliminar">✕</button>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-200 whitespace-pre-line">${preview}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRecruitmentTemplates() {
+      const manager = (document.getElementById('recruiterNameInput').value || 'Koci').trim();
+      const agency = document.getElementById('recruiterAgencySelect').value;
+      const grid = document.getElementById('recruitmentTemplatesGrid');
+
+      grid.innerHTML = RECRUITMENT_TEMPLATES.map((tpl, i) => {
+        const msg = tpl.replace(/\{manager\}/g, manager).replace(/\{agency\}/g, agency);
+        return `
+          <div class="rounded-xl border border-white/10 bg-black/45 p-3.5 flex flex-col justify-between gap-3 hover:border-brand transition-colors">
+            <p class="text-xs leading-relaxed text-slate-200">${msg}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-white/5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Plantilla #${i + 1}</span>
+              <button onclick="copyRecruitmentMsg(${i})" class="btn-brand inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] cursor-pointer">
+                ${icon('copy', 'w-3.5 h-3.5')}
+                <span>Copiar</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyRecruitmentMsg(index) {
+      const manager = (document.getElementById('recruiterNameInput').value || 'Koci').trim();
+      const agency = document.getElementById('recruiterAgencySelect').value;
+      const msg = RECRUITMENT_TEMPLATES[index].replace(/\{manager\}/g, manager).replace(/\{agency\}/g, agency);
+      navigator.clipboard.writeText(msg);
+      showToast(`Plantilla #${index + 1} copiada al portapapeles`);
+    }
+
+    function renderNotesAndTemplates() {
+      renderCustomMessages();
+      renderRecruitmentTemplates();
+    }
+
+    // ==========================================
+    // 13. TOAST & INITIALIZATION
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastIcon').innerHTML = icon('sparkles', 'w-4 h-4 text-emerald-400');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2800);
+    }
+
+    function mountStaticIcons() {
+      document.getElementById('miniLogoPanda').innerHTML = MINI_LOGOS.panda;
+      document.getElementById('miniLogoTiger').innerHTML = MINI_LOGOS.tiger;
+      document.getElementById('miniLogoGlobal').innerHTML = MINI_LOGOS.global;
+
+      document.getElementById('iconUploadHeader').innerHTML = icon('upload', 'w-4 h-4');
+      document.getElementById('iconTabDash').innerHTML = icon('chart', 'w-4 h-4');
+      document.getElementById('iconTabBattles').innerHTML = icon('swords', 'w-4 h-4');
+      document.getElementById('iconTabNotes').innerHTML = icon('sparkles', 'w-4 h-4');
+      document.getElementById('iconLockGoal').innerHTML = icon('lock', 'w-3.5 h-3.5');
+      document.getElementById('iconBotHeader').innerHTML = icon('bot', 'w-4 h-4');
+      document.getElementById('iconAddCreator').innerHTML = icon('userPlus', 'w-4 h-4');
+      document.getElementById('iconExportBackup').innerHTML = icon('download', 'w-4 h-4');
+      document.getElementById('iconImportBackup').innerHTML = icon('folderOpen', 'w-4 h-4');
+      document.getElementById('iconTrashHeader').innerHTML = icon('trash', 'w-3.5 h-3.5');
+      document.getElementById('iconScaleBanner').innerHTML = icon('scale', 'w-5 h-5 text-purple-300');
+
+      document.getElementById('kpiIconDiamonds').innerHTML = icon('diamond', 'w-5 h-5');
+      document.getElementById('kpiIconPk').innerHTML = icon('swords', 'w-5 h-5');
+      document.getElementById('kpiIconTime').innerHTML = icon('clock', 'w-5 h-5');
+      document.getElementById('kpiIconNew').innerHTML = icon('sparkles', 'w-5 h-5');
+      document.getElementById('kpiIconGoal').innerHTML = icon('target', 'w-5 h-5');
+
+      document.getElementById('iconSearchInput').innerHTML = icon('search', 'w-4 h-4');
+      document.getElementById('emptyStateIcon').innerHTML = icon('upload', 'w-7 h-7');
+      document.getElementById('emptyUploadIcon').innerHTML = icon('upload', 'w-4 h-4');
+      document.getElementById('modalDropIcon').innerHTML = icon('upload', 'w-6 h-6');
+      document.getElementById('modalBotIcon').innerHTML = icon('bot', 'w-5 h-5');
+      document.getElementById('iconCopyBot').innerHTML = icon('copy', 'w-3.5 h-3.5');
+      document.getElementById('iconBattleFormTitle').innerHTML = icon('swords', 'w-5 h-5');
+      document.getElementById('iconNotesPad').innerHTML = icon('note', 'w-5 h-5');
+      document.getElementById('battleDate').value = new Date().toISOString().slice(0, 10);
+    }
+
+    (async function initApp() {
+      await loadState();
+      mountStaticIcons();
+      setAgency(state.agency || 'panda');
+      setTab(state.tab || 'dashboard');
+    })();
+  </script>
+</body>
+</html>
